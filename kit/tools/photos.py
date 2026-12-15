@@ -1,11 +1,12 @@
 # Free photos for an episode, with fallback sources.
 #   python3 photos.py search "<query>" [--n 8]   -> photos/cand/*.jpg + photos/candidates.json (+ photos/contact.jpg to look at)
+#   python3 photos.py person "<Name>" [--n 4]     -> portrait of a named public figure (Wikidata main image -> Commons; fallback Wikipedia lead image, then Commons/Openverse search)
 #   python3 photos.py take <cand-id> <slug>      -> photos/<slug>.jpg + entry in photos/credits.json
 # Sources, in this order (first one that answers wins; all failures are logged with the reason):
 #   1. Wikimedia Commons API (honours Retry-After on HTTP 429, up to 3 tries)
 #   2. Openverse (api.openverse.org; CC images from Flickr, Wikimedia and others; only licences that allow commercial use + modification)
 #   3. NASA Image Library (images-api.nasa.gov / images-assets.nasa.gov; public domain; space, Earth, weather, aerospace)
-# Only PD / CC0 / CC BY / CC BY-SA. Never NC/ND. Always LOOK at the contact sheet: no recognisable people, no logos, no damage/victims/weapons.
+# Only PD / CC0 / CC BY / CC BY-SA. Never NC/ND. Always LOOK at the contact sheet. People/logos only under the rules in SKILL.md Stage 1b; never damage/victims/weapons.
 import sys, os, json, re, time, subprocess, urllib.parse, html
 
 UA = "DieWeltIn30/1.0 (https://github.com/jokicAI/DieWeltIn30)"
@@ -76,6 +77,57 @@ def nasa(q, n):
                     "dl": f"https://images-assets.nasa.gov/image/{urllib.parse.quote(nid)}/{urllib.parse.quote(nid)}~medium.jpg", "w": 0, "h": 0})
     return out
 
+def commons_file(title):
+    """licence + author + URLs for one Commons file title ('File:...' or bare)."""
+    t = title if title.lower().startswith("file:") else "File:" + title
+    url = ("https://commons.wikimedia.org/w/api.php?action=query&titles=%s&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=1280&format=json") % urllib.parse.quote(t)
+    code, body = get(url, tries=3)
+    if code != 200: LOG.append(f"commons file: HTTP {code}"); return None
+    for p in json.loads(body).get("query", {}).get("pages", {}).values():
+        if "imageinfo" not in p: continue
+        ii = p["imageinfo"][0]; m = ii.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+        if not OK_LIC.match(lic) or re.search(r"\bNC\b|\bND\b", lic): LOG.append(f"commons file: licence '{lic}' not allowed"); return None
+        return {"src": "commons", "title": p["title"][5:], "author": strip(m.get("Artist", {}).get("value", "")) or "unbekannt", "license": lic,
+                "source": ii["descriptionurl"], "dl": ii.get("thumburl") or ii["url"], "dl2": ii["url"] if ii.get("size", 0) < 30e6 else None, "w": ii["width"], "h": ii["height"]}
+    return None
+
+def wikidata_images(name):
+    """Commons file names from Wikidata P18 (main image) for the best-matching person."""
+    code, body = get("https://www.wikidata.org/w/api.php?action=wbsearchentities&type=item&limit=3&format=json&language=de&uselang=de&search=" + urllib.parse.quote(name))
+    if code != 200: LOG.append(f"wikidata: HTTP {code}"); return []
+    files = []
+    for hit in json.loads(body).get("search", []):
+        code, b2 = get("https://www.wikidata.org/w/api.php?action=wbgetclaims&property=P18&format=json&entity=" + hit["id"])
+        if code != 200: continue
+        for c in json.loads(b2).get("claims", {}).get("P18", []):
+            v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+            if v: files.append(v)
+        if files: LOG.append(f"wikidata: {hit['id']} {hit.get('label','')} ({hit.get('description','')[:40]})"); break
+    return files
+
+def wikipedia_image(name):
+    for lang in ("de", "en"):
+        code, body = get(f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(name.replace(" ", "_")))
+        if code != 200: LOG.append(f"{lang}.wikipedia: HTTP {code}"); continue
+        src = (json.loads(body).get("originalimage") or {}).get("source", "")
+        m = re.search(r"/commons/(?:thumb/)?[0-9a-f]/[0-9a-f]{2}/([^/]+)", src)
+        if m: return [urllib.parse.unquote(m.group(1))]   # only Commons-hosted (free) lead images; local non-free files are skipped
+    return []
+
+def person(name, n=4):
+    """Portrait of a named public figure. Wikidata main image first (normally an official, freely licensed portrait)."""
+    cands = []
+    for fn in (wikidata_images, wikipedia_image):
+        try: files = fn(name)
+        except Exception as e: LOG.append(f"{fn.__name__}: {e}"); files = []
+        for f in files[:n]:
+            c = commons_file(f)
+            if c: cands.append(c)
+        if cands: break
+    if not cands:  # last resort: plain search
+        LOG.append("person: no main image, falling back to search"); return search(name + " portrait", n)
+    return finish(cands)
+
 def is_img(p):
     try:
         with open(p, "rb") as f: h = f.read(4)
@@ -100,6 +152,20 @@ def search(q, n=8):
             else: LOG.append(f"{name}: download failed for {c['title'][:40]}")
         LOG.append(f"{name}: {len(ok)} photos"); cands += ok
         if len(cands) >= 3: break
+    finish(cands, downloaded=True)
+
+def finish(cands, downloaded=False):
+    if not downloaded:
+        ok = []
+        for c in cands:
+            i = len(ok); p = f"{CAND}/c{i}.jpg"
+            for u in (c["dl"], c.get("dl2")):
+                if not u: continue
+                code, _ = get(u, out=p)
+                if code == 200 and is_img(p): break
+            if is_img(p): c["id"] = f"c{i}"; c["file"] = p; ok.append(c)
+            else: LOG.append(f"download failed for {c['title'][:40]}")
+        cands = ok
     json.dump(cands, open(f"{DIR}/candidates.json", "w"), ensure_ascii=False, indent=1)
     if cands:
         from PIL import Image, ImageDraw
@@ -124,6 +190,7 @@ def take(cid, slug):
     print(f"{slug}.jpg  credit: \"Foto: {short}, {c['license']}\"  ({c['source']})")
 
 if __name__ == "__main__":
-    if len(sys.argv) >= 3 and sys.argv[1] == "search": search(sys.argv[2], int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 8)
+    if len(sys.argv) >= 3 and sys.argv[1] == "person": person(sys.argv[2], int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 4)
+    elif len(sys.argv) >= 3 and sys.argv[1] == "search": search(sys.argv[2], int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 8)
     elif len(sys.argv) == 4 and sys.argv[1] == "take": take(sys.argv[2], sys.argv[3])
     else: print(__doc__ if __doc__ else open(__file__).read().split("\n\n")[0])
