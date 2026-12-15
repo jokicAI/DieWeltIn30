@@ -1,0 +1,81 @@
+{
+ "title": "EU-Parlament lockert Verbrenner-Aus",
+ "date": "15.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Verbrenner-Aus gelockert"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 48.597,
+   "lon": 7.768,
+   "place": "Straßburg",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "strassburg.jpg",
+   "caption": "EU-Parlament",
+   "credit": "Foto: corno.fulgur75, CC BY 2.0",
+   "move": "pan",
+   "fy": 0.55
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "363",
+   "label": "Ja – 189 Nein",
+   "pose": "present"
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "number",
+   "value": "87,5 %",
+   "label": "weniger CO₂ bis 2035",
+   "pose": "present2"
+  },
+  {
+   "until": 6,
+   "scene": "photo",
+   "file": "plenarsaal.jpg",
+   "caption": "Plenarsaal Straßburg",
+   "credit": "Foto: jeffowenphotos, CC BY 2.0",
+   "move": "in",
+   "fy": 0.5
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "auspuff2.jpg",
+   "caption": "Umweltverbände",
+   "credit": "Foto: Santeri Viinamäki, CC BY-SA 4.0",
+   "move": "in",
+   "fx": 0.6,
+   "fy": 0.55
+  },
+  {
+   "until": 8,
+   "scene": "location",
+   "bg": "konferenz",
+   "label": "EU-Staaten am Zug",
+   "place": "Rat der EU",
+   "pose": "stand"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "happy",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
