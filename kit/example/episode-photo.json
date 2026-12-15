@@ -1,0 +1,12 @@
+{
+  "title": "Beispiel mit Foto",
+  "bed": "standard",
+  "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "standard", "headline": "Neues aus Berlin" },
+    { "until": 2, "scene": "globe", "lat": 52.52, "lon": 13.40, "place": "Berlin" },
+    { "until": 3, "scene": "photo", "src": "photos/brandenburger-tor.jpg", "place": "Berlin", "credit": "Foto: Thomas Wolf / CC BY-SA 3.0", "move": "in", "fy": 0.45 },
+    { "until": 4, "scene": "number", "value": "3,7 Mio.", "label": "Einwohner" },
+    { "until": 5, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ]
+}

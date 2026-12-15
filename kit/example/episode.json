@@ -1,0 +1,15 @@
+{
+  "title": "Der 30. Februar",
+  "bed": "happy",
+  "tone": "light",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "astonished", "headline": "30. Februar?!" },
+    { "until": 2, "scene": "globe", "lat": 59.3, "lon": 18.1, "place": "Schweden" },
+    { "until": 3, "scene": "studio", "emotion": "focused", "headline": "Kalender-Chaos" },
+    { "until": 4, "scene": "government", "sign": "KALENDER" },
+    { "until": 5, "scene": "studio", "emotion": "pressure", "headline": "Plan ging schief" },
+    { "until": 6, "scene": "number", "value": "1 Land", "label": "mit eigenem Datum" },
+    { "until": 8, "scene": "number", "value": "30.02.", "label": "Schweden 1712" },
+    { "until": 9, "scene": "studio", "emotion": "happy", "headline": "Die Welt in 30" }
+  ]
+}
