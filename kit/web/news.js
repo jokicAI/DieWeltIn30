@@ -316,6 +316,8 @@ export const loadEpisode = async () => {
     prev = s.until; return { ...s, i, a };
   });
   SHOTS.forEach((s, i) => { s.b = i < SHOTS.length - 1 ? SHOTS[i + 1].a : TOTAL; });
+  // photo shots: "file" (name inside photos/) and "caption" (tag text) are the documented fields; "src"/"place" still work
+  SHOTS.forEach((s) => { if (s.scene !== "photo") return; if (!s.src && s.file) s.src = s.file.includes("/") ? s.file : "photos/" + s.file; if (!s.place && s.caption) s.place = s.caption; });
   const srcs = [...new Set(SHOTS.filter((s) => s.scene === "photo" && s.src).map((s) => s.src))];
   await Promise.all(srcs.map(async (src) => { PHOTOS[src] = await loadImg(src); }));
   return { total: TOTAL };
