@@ -161,10 +161,11 @@ def finish(cands, downloaded=False):
             i = len(ok); p = f"{CAND}/c{i}.jpg"
             for u in (c["dl"], c.get("dl2")):
                 if not u: continue
-                code, _ = get(u, out=p)
+                code, _ = get(u, out=p, tries=3, max_wait=30)   # upload.wikimedia.org often answers 429 at first
                 if code == 200 and is_img(p): break
             if is_img(p): c["id"] = f"c{i}"; c["file"] = p; ok.append(c)
             else: LOG.append(f"download failed for {c['title'][:40]}")
+            if len(ok) >= 2: break   # two portraits are plenty
         cands = ok
     json.dump(cands, open(f"{DIR}/candidates.json", "w"), ensure_ascii=False, indent=1)
     if cands:
