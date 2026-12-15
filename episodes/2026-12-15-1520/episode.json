@@ -1,0 +1,15 @@
+{
+  "title": "Größter Gefangenenaustausch seit Kriegsbeginn",
+  "bed": "standard",
+  "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "standard", "headline": "Größter Gefangenentausch" },
+    { "until": 3, "scene": "globe", "lat": 52.44, "lon": 30.98, "place": "Gomel" },
+    { "until": 4, "scene": "number", "value": "1.702", "label": "Gefangene je Seite" },
+    { "until": 5, "scene": "number", "value": "3.404", "label": "Menschen insgesamt" },
+    { "until": 6, "scene": "studio", "emotion": "focused", "headline": "Vermittelt von den USA" },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "In Etappen bis Mittwoch" },
+    { "until": 8, "scene": "number", "value": "≈ 80", "label": "Austausche seit 2022" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ]
+}
