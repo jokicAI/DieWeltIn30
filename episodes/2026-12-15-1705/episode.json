@@ -1,0 +1,11 @@
+{ "title": "Siegmunds erste Regierungserklaerung", "date": "15.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "focused", "headline": "Siegmunds erste Rede" },
+    { "until": 2, "scene": "photo", "file": "siegmund.jpg", "caption": "Ulrich Siegmund (AfD)", "credit": "Foto: Roy Zuo, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.4 },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.13, "lon": 11.63, "place": "Magdeburg", "pose": "point" },
+    { "until": 4, "scene": "location", "bg": "rathaus", "label": "Koordinierungsstelle", "place": "Staatskanzlei", "pose": "stand" },
+    { "until": 5, "scene": "screen", "show": "number", "value": "fast 2 Mrd. €", "label": "Lücke im Haushalt", "pose": "present" },
+    { "until": 6, "scene": "location", "bg": "parlament", "label": "Opposition", "place": "Linke und SPD", "pose": "stand" },
+    { "until": 7, "scene": "screen", "show": "text", "headline": "Mittwoch: Abstimmung über Rundfunkverträge", "pose": "present2" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
