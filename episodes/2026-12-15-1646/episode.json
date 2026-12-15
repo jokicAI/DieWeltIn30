@@ -1,0 +1,61 @@
+{
+ "title": "Euro war kein Teuro",
+ "date": "15.12.2026",
+ "bed": "standard",
+ "tone": "light",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "studio",
+   "emotion": "astonished",
+   "headline": "Euro war kein Teuro"
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.07,
+   "lon": 8.24,
+   "place": "Wiesbaden",
+   "pose": "point"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "1,4 %",
+   "label": "Preisanstieg 2002",
+   "pose": "present"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "geld",
+   "label": "Teuerung unter 2 %",
+   "place": "2002 bis 2006",
+   "pose": "present2"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "number",
+   "value": "+3,6 %",
+   "label": "Restaurants und Hotels",
+   "pose": "point"
+  },
+  {
+   "until": 7,
+   "scene": "location",
+   "bg": "boerse",
+   "label": "25 Jahre Euro-Bargeld",
+   "place": "1. Januar 2027",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "happy",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
