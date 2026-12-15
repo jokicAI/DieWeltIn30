@@ -5,7 +5,7 @@ description: Makes "Die Welt in 30" — a German 30-second cartoon news short wi
 
 # Die Welt in 30: news → script → voice → finished MP4 → ready to post
 
-One episode = one news story told in ~30 s by our reporter (blond, round glasses, navy suit, red tie, "30s" mic). The reporter sits at the studio desk; between studio shots the video cuts to cartoon scene templates (globe with a pin, city crowd, government building, market board, weather, a big number on the studio screen) and, where a free photo exists, a real photo framed on the studio photo wall. Everything is rendered by the kit in this folder: flat cartoon cards in a toon-shaded 3D world with ink outlines, gliding cameras, 1080x1920, 30 fps, exactly as long as the voice. Music is one of the user's four beds (`kit/beds/`) at **50 % of the voice level**; SFX at 50 % or less. Captions are always burned in. Language: German.
+One episode = one news story told in ~30 s by our reporter (blond, round glasses, navy suit, red tie, "30s" mic). **Design v2 (default since 15.12.2026):** painted 9:16 backgrounds from the user's design pack (`kit/design/`): news studio with a TV screen above the desk, studio with a big curved screen, and location sets (parliament, town hall, conference room, press podium, harbour, power plant, data centre, stock chart, money table). The reporter is a keyed sprite: bust behind the desk (10 emotions) or full body on location and next to the big screen (8 poses). Screens show headlines, a count-up number, a globe/map with pin, weather icons or a real photo; real photos can also run full-frame with credit. Whip-pan transitions, slow push-ins, talk bob from the voice, red "DIE WELT IN 30" bar with date. 1080x1920, 30 fps, exactly as long as the voice. Renders in ~2 min. (The old 3D toon world still works with `"engine": "3d"` in episode.json.) Music is one of the user's four beds (`kit/beds/`) at **50 % of the voice level**; SFX at 50 % or less. Captions are always burned in. Language: German.
 
 ## Hard rules
 - **Accuracy first.** Only stories confirmed by at least two reputable outlets (e.g. tagesschau.de, dpa, Reuters, AP, BBC, ZDF, Spiegel, FAZ, SZ, NZZ, ORF) and published within the last 12 hours. Every number, name and place in the script must appear in a source you opened. Attribute claims ("laut Polizei", "nach Angaben der Regierung"). No speculation, no rumours, no "angeblich" stories.
@@ -16,6 +16,7 @@ One episode = one news story told in ~30 s by our reporter (blond, round glasses
 - `angry` is only for absurd non-human things (a bizarre rule, a broken record of bureaucracy) — never aimed at a person, group, party or country.
 - Never edit or re-time the voice. The picture is timed to it.
 - Never upload or post anything; the user publishes manually (Stage 8).
+- Photos are part of the format: try hard to get 1–2 (Stage 1b, all fallback sources) before falling back to the painted location sets.
 - No repeat stories: prefer stories from the last 6 hours (runs are ~4–7 h apart); if the YouTube connector (Windsor.ai) is connected, read the channel's recent video titles and skip covered stories.
 
 ## Voice: ElevenLabs connector (default)
@@ -35,17 +36,22 @@ If voice setup is missing, stop after the script, send the script to the user an
 `bash <skill>/kit/tools/setup.sh ~/news/<yyyy-mm-dd-hhmm>` (find `<skill>` with `find / -name SKILL.md -path "*die-welt-in-30*" 2>/dev/null`). It copies the kit, installs three.js r160 + Playwright from npm, and puts the tools in the project root. Work inside that folder. Keep a task list (research, script, voice, stills, render, approval).
 
 ## Stage 1: Pick the story (web research)
+- If the World News API is set up (network secret or env `WORLDNEWS_API_KEY`, domain `api.worldnewsapi.com` allowed): start with `python3 news.py top de`, `python3 news.py top us` and `python3 news.py search "<Thema>" 12` for fresh headlines with timestamps and URLs. It only finds candidates; still open and verify the articles (two reputable outlets). If it answers with an HTTP error, carry on with web search.
 - Search the current news (use today's date in queries; WebSearch "standard", parallel queries: "Nachrichten heute", "Weltnachrichten", "Wirtschaft aktuell", "kurios Nachrichten", plus international "world news today"). Open the articles you use with WebFetch.
 - Score candidates: relevance for a German-speaking audience, clear facts, one strong number or place, visual (fits the scene templates), not a repeat. Prefer one story per episode.
 - Note for the description: 2–3 source links, the publication time, and the key facts with numbers.
 
-## Stage 1b: Photos (optional, Wikimedia Commons only)
-Use the `photo` scene only when `upload.wikimedia.org` is reachable from the shell and a fitting free photo exists. 1–2 photo shots per episode when a fitting photo exists, never more than 2.
-- Source: **Wikimedia Commons only**, licences Public Domain, CC0, CC BY, CC BY-SA (no NC/ND, no "fair use"). Never photos from news agencies, newspapers or other websites.
-- Content: places, buildings, landscapes, objects, institutions from the outside (e.g. the Bundestag building, a harbour, a volcano, a product type). **No recognisable people** (crowds in the far background are fine), no logos as the subject, no war, damage or victims.
-- Find: Commons API, e.g. `curl -s -A "DieWeltIn30/1.0 (github.com/jokicAI/DieWeltIn30)" "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=<Suchbegriff>&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600&format=json"`. Read `LicenseShortName`, `Artist` (strip HTML), `descriptionurl`. Download `thumburl` (≈1600 px) with the same User-Agent to `photos/<slug>.jpg`; look at it (Read) before using it.
-- Credits: `photos/credits.json` = `[{"file": "photos/x.jpg", "author": "…", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:…"}]`. The shot's `credit` is burned into the picture ("Foto: <Urheber>, <Lizenz>", ≤ 48 characters), and the full credits (author, licence, Commons link) go into the YouTube description and Instagram caption.
-- No suitable photo → no `photo` shot; carry on with the cartoon scenes.
+## Stage 1b: Photos (strongly wanted: 1–2 per episode)
+Run `python3 photos.py search "<englischer Suchbegriff>" --n 8` (e.g. "Gomel city", "Bundestag building", "container port Hamburg"). It tries, in order, and logs every failure with the reason:
+1. **Wikimedia Commons** (API + upload.wikimedia.org / thumb.wikimedia.org), honouring `Retry-After` on HTTP 429 and "search too busy".
+2. **Openverse** (`api.openverse.org`: CC photos from Flickr, Wikimedia and others; only licences allowing commercial use and modification).
+3. **NASA Image Library** (`images-api.nasa.gov`, `images-assets.nasa.gov`; public domain) – only if nothing else came back.
+Total time budget 4 min (`PHOTO_BUDGET`). Then **look at `photos/contact.jpg`** (Read) and pick: `python3 photos.py take c3 gomel` → `photos/gomel.jpg` + entry in `photos/credits.json`, and prints the credit line.
+- Try 2–3 different search terms (English and local names, landmark, river, skyline) before giving up.
+- Licences: Public Domain, CC0, CC BY, CC BY-SA only (the tool filters; never NC/ND, never "fair use"). Never photos from news agencies, newspapers or other websites.
+- Content: places, buildings, landscapes, objects, institutions from the outside. **No recognisable people** (crowds far in the background are fine), no logos as the subject, no war, damage, victims, weapons or military.
+- Credits: the shot's `credit` ("Foto: <Urheber>, <Lizenz>", ≤ 48 characters) is burned in; full credits (author, licence, link) go into the YouTube description and Instagram caption.
+- If every source fails (the tool exits with "NO PHOTOS"): use `location` shots with the painted sets instead and **name the failure and the logged reasons in the report**.
 
 ## Stage 2: Script (German, spoken)
 Target **52–60 words** (the connector voice speaks ≈ 1.8 words/s; ≈ 30 s). Formula:
@@ -64,33 +70,38 @@ ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). 
 
 ## Stage 5: Episode (`work/episode.json`) — no new code per episode
 ```json
-{ "title": "…", "bed": "breaking|standard|happy|sad", "tone": "neutral|light|serious",
-  "shots": [ { "until": 2, "scene": "studio", "emotion": "breaking", "banner": "EILMELDUNG", "headline": "Kurze Schlagzeile" },
-             { "until": 3, "scene": "globe", "lat": 35.7, "lon": 139.7, "place": "Tokio" },
-             { "until": 5, "scene": "number", "value": "2,1 Mrd.", "label": "Euro Schaden" },
-             { "until": 7, "scene": "city", "mood": "protest|cheer|worried|neutral", "sign": "STREIK" },
-             { "until": 8, "scene": "market", "dir": "up|down", "value": "+3,2 %", "label": "DAX" },
-             { "until": 9, "scene": "government", "sign": "GIPFEL" },
-             { "until": 10, "scene": "weather", "kind": "storm|flood|snow|heat|calm" },
-             { "until": 11, "scene": "photo", "file": "x.jpg", "caption": "Berlin", "credit": "Foto: Thomas Wolf, CC BY-SA 3.0", "move": "in|out|pan", "fx": 0.5, "fy": 0.4 },
-             { "until": 12, "scene": "studio", "emotion": "standard", "headline": "…" } ] }
+{ "title": "…", "date": "15.12.2026", "bed": "breaking|standard|happy|sad", "tone": "neutral|light|serious",
+  "shots": [ { "until": 2, "scene": "studio", "emotion": "breaking", "banner": "Eilmeldung", "headline": "Kurze Schlagzeile" },
+             { "until": 3, "scene": "screen", "show": "map", "lat": 52.44, "lon": 30.98, "place": "Gomel" },
+             { "until": 4, "scene": "photo", "file": "gomel.jpg", "caption": "Gomel", "credit": "Foto: I. Tkachiov, CC BY-SA 4.0", "move": "in|out|pan", "fx": 0.5, "fy": 0.4 },
+             { "until": 5, "scene": "screen", "show": "number", "value": "1.702", "label": "Gefangene je Seite" },
+             { "until": 6, "scene": "screen", "show": "photo", "file": "x.jpg", "credit": "…" },
+             { "until": 7, "scene": "screen", "show": "weather", "kind": "storm|flood|snow|heat|calm", "label": "Orkan" },
+             { "until": 8, "scene": "location", "bg": "konferenz", "label": "Gipfel in Genf", "place": "Optional", "pose": "stand" },
+             { "until": 9, "scene": "location", "bg": "boerse", "label": "DAX", "value": "+3,2 %", "dir": "up|down" },
+             { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
 ```
-- `until` = index of the first phrase **after** the shot (shots are contiguous; the last `until` = number of phrases). A shot starts 3 frames before its first phrase.
+- `until` = index of the first phrase **after** the shot (shots are contiguous; the last `until` = number of phrases). A shot starts 3 frames before its first phrase. `date` shows in the red bar.
+- **Scenes:**
+  - `studio` — reporter bust at the desk, `headline` (≤ 28 characters reads best) on the TV above. `banner` or emotion `breaking` switches to the red breaking-news studio. Consecutive studio shots stay in one continuous shot: a new emotion pops, a new headline animates in.
+  - `screen` — big curved studio screen, reporter standing at the right (`pose`). `show`: `map` (lat, lon, place — globe turns and zooms in, pin drops), `number` (value counts up, label), `photo` (file, credit), `weather` (kind, label), `text` (headline).
+  - `location` — painted set full-frame with the reporter standing in it. `bg`: `parlament` (plenary hall: laws, votes, courts), `rathaus` (government building, ministries, city), `konferenz` (summits, talks, negotiations), `rede` (press conference, podium, statements), `hafen` (trade, shipping, logistics), `kraftwerk` (energy, industry, climate), `rechenzentrum` (tech, AI, data, cyber), `boerse` (markets, stocks, crypto; with `value` + `dir` shows a big ▲/▼ tag), `geld` (prices, budget, taxes, wages), `wide` (studio wide shot). `label` = red tag (≤ 22 chars), `place` = white sub-tag, `pose`, `side`: `right` (default) or `left`, `pose: "none"` hides the reporter.
+  - `photo` — real photo full-frame with slow move, red `caption` tag and burned-in `credit`. 2–5 s each; a good spot is right after the map ("so sieht es dort aus").
+- **Emotions (studio):** standard, happy, sad, angry, shocked, astonished, breaking, focused, pressure (stopwatch), unconscious. **Poses (screen/location):** stand, present, present2, point, walk, sad (hands folded), fist, sit.
+- Serious stories (disasters, wars, deaths): emotions `standard`, `sad`, `focused`; poses `stand` or `sad`; no `boerse` arrows for deaths; locations only as neutral context (e.g. `konferenz` for talks), never for the event itself.
 - **Bed:** `breaking` for real breaking news, `standard` for politics/economy, `happy` for kurios/positive, `sad` for disasters/conflicts.
-- **Emotions:** standard, breaking, focused, astonished, happy, sad, shocked, pressure (stopwatch — for deadlines/countdowns), angry, unconscious (only for absurd light stories). Consecutive studio shots with different emotions swap with a pop — use this to react to a fact.
-- Shot plan: 6–10 shots. Shot 1 = studio (hook, `breaking` or `standard`, headline ≤ 28 characters). One `globe` shot where the place is named (use real coordinates). One `number` shot on the key figure. Max ~5 s per non-studio shot. Last shot = studio with the sign-off phrase, emotion matching the story (`standard` for serious).
-- Texts on screens/signs are diegetic: short, German, CAPS-friendly, correctly spelled. `place` ≤ 16 characters, `sign` ≤ 14, `label` ≤ 22.
-- `photo`: **1–2 photo shots per episode** (only places, buildings, objects — never people). `file` = file name in `photos/`, `credit` is required ("Foto: <Urheber>, <Lizenz>", ≤ 48 characters, shown as a small line in the picture), `caption` optional (≤ 16 characters, red tag pops in), `move` default `in` (slow push), `fx`/`fy` = 0..1 focus point of the crop (photo fills a 4:5 portrait frame; landscape photos are cropped at the sides — set `fx` to keep the subject). 2–5 s per photo shot. A good place for the photo is right after the globe shot ("so sieht es dort aus").
-- Illustrate literally: crowd → `city`, parliament/summit/law → `government`, prices/stocks/companies → `market`, storms/heat/flood/snow → `weather`. Never `city` crowds for disasters or conflicts.
+- Shot plan: 6–10 shots. Shot 1 = studio (hook). One `screen`/`map` where the place is named (real coordinates). One `number` on the key figure. 1–2 `photo` shots when photos exist. Max ~5 s per non-studio shot. Last shot = studio with the sign-off.
+- Old v1 scene names still work and are mapped: `globe`→screen map, `number`→screen number, `weather`→screen weather, `market`→location boerse, `government`→location rathaus/parlament, `city`→location rathaus.
+- Texts on screens/tags are short German, correctly spelled. `place` ≤ 16 characters, `label` ≤ 22.
 
 ## Stage 6: Look check
-`node render.mjs stills/a "<middle frame of every shot>"` then `python3 sheet.py stills/a stills/sheet.jpg 8` and look at it: text fits its screen/sign, the pin and place sign are on screen, the photo credit is fully readable, no "FOTO FEHLT", no empty frames. Fix only `episode.json` (shorter text, other scene). Scheduled runs don't send the sheet; manual runs send it before the long render.
+`node render.mjs stills/a "<middle frame of every shot>"` then `python3 sheet.py stills/a stills/sheet.jpg 8` and look at it: text fits its screen/tag, the pin and place tag are visible, the reporter does not hide screen text, the photo credit is fully readable, no "FOTO FEHLT", no empty frames. Fix only `episode.json` (shorter text, other scene). Scheduled runs don't send the sheet; manual runs send it before the long render.
 
 ## Stage 7: Render + sound + finish
-- `node render.mjs frames all` in the background (Bash `run_in_background`; ~1.1–1.6 s/frame → a 30 s episode takes ~20 min). Poll with `sleep` + `tail render.log`; `RESUME=1` continues after an interruption. Don't run heavy Python meanwhile.
+- `node render.mjs frames all > render.log 2>&1` (design v2: ~0.1 s/frame → ~2 min for 30 s). `RESUME=1` continues after an interruption.
 - `python3 sfx.py` → `sfx.wav` (whooshes on set changes, pin ting, number thunk, emotion pops; serious tone = whooshes only).
 - `python3 mix.py voice.mp3 kit/beds/<bed>.mp3 sfx.wav` → `mix.wav`. Confirm it prints music **−6.0 dB vs voice** and SFX ≤ −6 dB.
-- `python3 subs.py` → `subs.ass` (`--align alignment.json` only on the API fallback) (2–3 word caption chunks, white, dark outline).
+- `python3 subs.py` → `subs.ass` (`--align alignment.json` only on the API fallback) (2–3 word caption chunks, white, dark outline). Numbers spelled out for the voice ("tausendsiebenhundertzwei") become tiny captions: replace those caption lines in `subs.ass` with digits ("1.702 KRIEGSGEFANGENE", "DEM 15. DEZEMBER"), timing unchanged.
 - `bash finish.sh "<Titel>"` → `out/<Titel>.mp4` (−14 LUFS, −1 dBFS limiter, H.264 CRF 17, captions burned in) + `out/qa_sheet.jpg`. Look at the QA sheet; frozen spans ≥ 0.4 s or black frames need a fix.
 
 ## Stage 8: Deliver for manual upload (the user posts himself)
@@ -102,10 +113,10 @@ Send the MP4 with SendUserFile (status proactive) and one SendUserMessage contai
 Send a PushNotification if available. Do not upload or post anything yourself.
 
 ## Kit (read-only, copied by setup.sh)
-- `web/engine.js` — renderer, toon materials, ink pass (normal+depth), cards, DOF, grade, `applyLight`. `web/toon.js` — Pen API for cartoon people (from mromidev/claude-animated-shorts, MIT). `web/paint.js` — painted textures. `web/news.js` — studio + 7 scene templates (incl. `photo`) + the episode interpreter (`frameState(f)` is a pure function of the frame). `web/main.js`, `web/index.html`.
-- `reporter/*.png` — the 10 emotions, cut out, same head size, bust cut at the bottom (hidden by the desk).
+- `design/` — the user's design pack: `src/` original sheets (green screen), `bg/*.jpg` backgrounds (1188x2112), `sprites/*.png` keyed reporter busts (10 emotions), full bodies (`body_*`, 8 poses), `desk.png`, `tv.png`, `sprites.json` (anchor points). Rebuild after changing the pack: `python3 kit/tools/keyer.py kit/design`.
+- `web/studio2d.js` — design v2 renderer (2D canvas; screens, map with d3-geo + world-atlas, transitions). `web/main.js` picks v2 unless `"engine": "3d"`. `web/engine.js`, `news.js`, `toon.js` (MIT, mromidev/claude-animated-shorts), `paint.js` — the old 3D toon world; `reporter/*.png` its sprites.
 - `beds/*.mp3` — the user's 4 music beds (≈ 30 s; looped/trimmed to the voice with a 1 s fade).
-- `tools/` — setup.sh, tts.py, timing.py, render.mjs, sheet.py, sfx.py, mix.py, subs.py, finish.sh.
-- `example/` — a sample `episode.json` and `script.txt`; `example/episode-photo.json` shows a `photo` shot.
+- `tools/` — setup.sh, news.py (World News API), photos.py (free photos with fallbacks), keyer.py, tts.py, timing.py, render.mjs, sheet.py, sfx.py, mix.py, subs.py, finish.sh.
+- `example/` — sample `episode.json`, `script.txt`, `episode-photo.json`.
 - The project root is served to the renderer, so `photos/*.jpg` load directly; `setup.sh` creates `photos/`.
-- New scene types go into `news.js` (`buildX()` at its own `SET` offset + a `case` in `frameState`). Keep the engine gotchas: `#include` chunks on their own lines; cards never inked; sky = far depth.
+- Network domains this kit can use (claude.ai → Settings → Capabilities): package registries; `api.elevenlabs.io` (API fallback only); `commons.wikimedia.org`, `upload.wikimedia.org`, `thumb.wikimedia.org`, `api.openverse.org`, `images-api.nasa.gov`, `images-assets.nasa.gov` (photos); `api.worldnewsapi.com` (news).

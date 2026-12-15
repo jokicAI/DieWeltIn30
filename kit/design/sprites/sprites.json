@@ -1,0 +1,128 @@
+{
+ "standard": {
+  "w": 413,
+  "h": 445,
+  "headX": 208,
+  "top": 6,
+  "footX": 206
+ },
+ "happy": {
+  "w": 413,
+  "h": 445,
+  "headX": 209,
+  "top": 6,
+  "footX": 206
+ },
+ "sad": {
+  "w": 413,
+  "h": 445,
+  "headX": 209,
+  "top": 7,
+  "footX": 206
+ },
+ "angry": {
+  "w": 510,
+  "h": 445,
+  "headX": 217,
+  "top": 7,
+  "footX": 222
+ },
+ "shocked": {
+  "w": 419,
+  "h": 445,
+  "headX": 209,
+  "top": 7,
+  "footX": 209
+ },
+ "astonished": {
+  "w": 510,
+  "h": 445,
+  "headX": 217,
+  "top": 6,
+  "footX": 222
+ },
+ "breaking": {
+  "w": 505,
+  "h": 445,
+  "headX": 217,
+  "top": 7,
+  "footX": 223
+ },
+ "focused": {
+  "w": 435,
+  "h": 445,
+  "headX": 216,
+  "top": 7,
+  "footX": 217
+ },
+ "pressure": {
+  "w": 468,
+  "h": 439,
+  "headX": 239,
+  "top": 7,
+  "footX": 235
+ },
+ "unconscious": {
+  "w": 423,
+  "h": 441,
+  "headX": 169,
+  "top": 6,
+  "footX": 243
+ },
+ "body_stand": {
+  "w": 272,
+  "h": 575,
+  "headX": 140,
+  "top": 7,
+  "footX": 140
+ },
+ "body_present": {
+  "w": 364,
+  "h": 575,
+  "headX": 140,
+  "top": 7,
+  "footX": 140
+ },
+ "body_point": {
+  "w": 335,
+  "h": 574,
+  "headX": 140,
+  "top": 6,
+  "footX": 140
+ },
+ "body_walk": {
+  "w": 337,
+  "h": 578,
+  "headX": 123,
+  "top": 7,
+  "footX": 132
+ },
+ "body_sad": {
+  "w": 238,
+  "h": 575,
+  "headX": 118,
+  "top": 7,
+  "footX": 118
+ },
+ "body_fist": {
+  "w": 285,
+  "h": 578,
+  "headX": 139,
+  "top": 7,
+  "footX": 156
+ },
+ "body_present2": {
+  "w": 369,
+  "h": 574,
+  "headX": 140,
+  "top": 7,
+  "footX": 140
+ },
+ "body_sit": {
+  "w": 263,
+  "h": 577,
+  "headX": 137,
+  "top": 7,
+  "footX": 83
+ }
+}
