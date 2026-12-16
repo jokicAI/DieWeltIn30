@@ -1,0 +1,12 @@
+{ "title": "Selenskyj bietet Rücktritt an", "date": "16.12.2026", "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "focused", "headline": "Selenskyj bietet Rücktritt" },
+    { "until": 2, "scene": "photo", "file": "selenskyj.jpg", "caption": "Wolodymyr Selenskyj", "credit": "Foto: Präsidialamt Ukraine, CC BY 4.0", "move": "in", "fx": 0.5, "fy": 0.3 },
+    { "until": 4, "scene": "screen", "show": "map", "lat": 50.45, "lon": 30.52, "place": "Kiew", "pose": "stand" },
+    { "until": 5, "scene": "screen", "show": "text", "headline": "Sicherheitsgarantien der USA", "pose": "stand" },
+    { "until": 6, "scene": "screen", "show": "map", "lat": 25.81, "lon": -80.35, "place": "Florida", "pose": "stand" },
+    { "until": 7, "scene": "photo", "file": "trump.jpg", "caption": "Donald Trump", "credit": "Foto: Shealeah Craighead, Public domain", "move": "in", "fx": 0.5, "fy": 0.3 },
+    { "until": 8, "scene": "location", "bg": "parlament", "label": "Trump fordert Wahlen", "place": "Ukraine", "pose": "stand" },
+    { "until": 10, "scene": "photo", "file": "rada.jpg", "caption": "Parlament in Kiew", "credit": "Foto: Juanedc, CC BY 2.0", "move": "pan", "fx": 0.5, "fy": 0.5 },
+    { "until": 11, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
