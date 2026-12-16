@@ -1,0 +1,12 @@
+{ "title": "G20 benennt KI um", "date": "16.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "breaking", "banner": "G20-Gipfel", "headline": "G20 benennt KI um" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 25.82, "lon": -80.36, "place": "Doral (USA)", "pose": "present" },
+    { "until": 3, "scene": "screen", "show": "number", "value": "SI", "label": "Super-Intelligenz", "pose": "point" },
+    { "until": 5, "scene": "location", "bg": "konferenz", "label": "G20-Abschlusserklärung", "place": "Fußnote", "pose": "stand" },
+    { "until": 7, "scene": "studio", "emotion": "astonished", "headline": "KI oder SI?" },
+    { "until": 8, "scene": "location", "bg": "rechenzentrum", "label": "Jedes Land entscheidet", "pose": "present2" },
+    { "until": 9, "scene": "studio", "emotion": "focused", "headline": "Ohne Klima und Ukraine" },
+    { "until": 10, "scene": "screen", "show": "map", "lat": 51.5, "lon": -0.13, "place": "London (UK)", "pose": "present" },
+    { "until": 12, "scene": "studio", "emotion": "standard", "headline": "Folg für mehr News" }
+  ] }
