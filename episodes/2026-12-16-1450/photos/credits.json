@@ -1,0 +1,26 @@
+[
+ {
+  "file": "photos/europa.jpg",
+  "author": "Samynandpartners",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=46989619",
+  "via": "openverse/wikimedia",
+  "title": "Europa building February 2016"
+ },
+ {
+  "file": "photos/berlaymont.jpg",
+  "author": "Amio Cajander.",
+  "license": "CC BY-SA 2.0",
+  "source": "https://www.flickr.com/photos/10209472@N03/1854625464",
+  "via": "openverse/flickr",
+  "title": "Banderas Europeas en el Berlaymont (Bruselas)"
+ },
+ {
+  "file": "photos/mumbai.jpg",
+  "author": "Robert Cutts",
+  "license": "CC BY-SA 2.0",
+  "source": "https://www.flickr.com/photos/21678559@N06/4259071431",
+  "via": "openverse/flickr",
+  "title": "Mumbai Docks"
+ }
+]
