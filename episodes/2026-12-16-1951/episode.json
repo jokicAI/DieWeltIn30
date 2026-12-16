@@ -1,0 +1,12 @@
+{ "title": "Sachsen-Anhalt: Landtag für Kündigung der Rundfunkverträge", "date": "16.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "focused", "headline": "Landtag stimmt für Kündigung" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 52.1205, "lon": 11.6276, "place": "Magdeburg", "pose": "point" },
+    { "until": 3, "scene": "photo", "file": "landtag.jpg", "caption": "Landtag Sachsen-Anhalt", "credit": "Foto: Ajepbah, CC BY-SA 3.0 de", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 4, "scene": "screen", "show": "number", "value": "43", "label": "Ja-Stimmen", "pose": "present" },
+    { "until": 5, "scene": "screen", "show": "number", "value": "39", "label": "Nein-Stimmen", "pose": "present2" },
+    { "until": 6, "scene": "screen", "show": "text", "headline": "Wirksam Ende 2029", "pose": "stand" },
+    { "until": 7, "scene": "location", "bg": "parlament", "label": "AfD: kleiner Grundfunk", "place": "ohne Beitrag", "pose": "present" },
+    { "until": 8, "scene": "location", "bg": "parlament", "label": "CDU, SPD, Linke, Grüne", "place": "Rundfunk erhalten", "pose": "present2", "side": "left" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
