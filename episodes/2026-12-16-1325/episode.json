@@ -1,0 +1,10 @@
+{ "title": "Führerschein jetzt auf dem Handy", "date": "16.12.2026", "bed": "happy", "tone": "light",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "breaking", "banner": "Neu ab heute", "headline": "Führerschein aufs Handy" },
+    { "until": 2, "scene": "screen", "show": "text", "headline": "Kostenlos in der i-Kfz-App", "pose": "present" },
+    { "until": 3, "scene": "location", "bg": "rechenzentrum", "label": "NFC + Personalausweis", "pose": "present2" },
+    { "until": 4, "scene": "studio", "emotion": "focused", "headline": "Ausweis trotzdem mitnehmen" },
+    { "until": 5, "scene": "studio", "emotion": "happy", "headline": "Plastikkarte bleibt gültig" },
+    { "until": 6, "scene": "screen", "show": "map", "lat": 51.2, "lon": 10.4, "place": "Deutschland", "pose": "point" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Folg für mehr News" }
+  ] }
