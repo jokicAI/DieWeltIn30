@@ -1,0 +1,11 @@
+{ "title": "Sachsen-Anhalt stimmt ueber Medienstaatsvertraege ab", "date": "16.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 2, "scene": "studio", "emotion": "focused", "headline": "Rundfunkverträge vor dem Aus?" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.13, "lon": 11.63, "place": "Magdeburg", "pose": "point" },
+    { "until": 4, "scene": "photo", "file": "landtag.jpg", "caption": "Landtag Sachsen-Anhalt", "credit": "Foto: W. Bulach, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 5, "scene": "screen", "show": "number", "value": "7", "label": "Verträge bis Ende 2029", "pose": "present" },
+    { "until": 7, "scene": "location", "bg": "parlament", "label": "44 von 83 Sitzen", "place": "AfD und BSW", "pose": "stand" },
+    { "until": 8, "scene": "photo", "file": "landtag_flaggen.jpg", "caption": "Plan: Grundfunk", "credit": "Foto: Olaf Kosinsky, CC BY-SA 3.0 de", "move": "pan", "fx": 0.6, "fy": 0.4 },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Linke und Grüne dagegen" },
+    { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
