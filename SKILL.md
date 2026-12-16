@@ -65,7 +65,14 @@ Target **52–60 words** (the connector voice speaks ≈ 1.8 words/s; ≈ 30 s).
 3. **Fakten** — 2–3 short sentences, one key number.
 4. **Einordnung** — why it matters / what happens next, neutral.
 5. **Sign-off** — always: "Das war die Welt in dreißig."
-Plain spoken German, sentences of 6–14 words, numbers written as words ("zwei Komma eins Milliarden"), no abbreviations, no quotes the voice can't say. Save as `script.txt` (exactly the text sent to TTS).
+Plain spoken German, sentences of 6–14 words, numbers written as words ("zwei Komma eins Milliarden"), no quotes the voice can't say.
+**Abkürzungen (ARD, ZDF, BRD, SPD, EU …) zügig sprechen lassen** (Wunsch des Nutzers, 16.12.2026): Die Stimme macht nach einer Abkürzung mit Komma lange Pausen und buchstabiert sie gedehnt (gemessen: "ARD," ≈ 1,0 s + 0,3 s Pause, "ZDF und" ≈ 0,85 s + 0,7 s Pause; dagegen "ARD und ZDF." ≈ 0,4 s je Abkürzung ohne Pause). Daher:
+- Nie ein Komma direkt hinter eine Abkürzung setzen. Keine Aufzählungen mit Abkürzung am Listenende vor einem Komma ("für ARD, ZDF und …" → "für ARD und ZDF und …" oder umstellen: "für Deutschlandradio, ARD und ZDF").
+- Höchstens zwei Abkürzungen hintereinander, mit "und" verbunden; sonst einen Teil ausschreiben ("die Sozialdemokraten", "das Erste").
+- Abkürzungen möglichst mitten in den Satz stellen, nicht direkt vor ein Satzende.
+- Nach der Sprachausgabe die Wortzeiten (words[] im Status von creative_get_flow_run_status) prüfen: Abkürzung > 0,6 s oder Pause > 0,4 s danach im Bericht nennen (nicht neu generieren).
+
+Save as `script.txt` (exactly the text sent to TTS).
 
 ## Stage 3: Voice
 ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). Fallback only on request: `python3 tts.py script.txt` → `voice.mp3` + `alignment.json`.

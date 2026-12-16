@@ -1,0 +1,12 @@
+{ "title": "Kabinett erschwert Vergesellschaftung von Wohnungen", "date": "16.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "studio", "emotion": "focused", "headline": "Neue Regeln für Wohnungen" },
+    { "until": 3, "scene": "photo", "file": "kanzleramt.jpg", "caption": "Kabinett in Berlin", "credit": "Foto: Ansgar Koreng, CC BY 3.0 de", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 4, "scene": "photo", "file": "wohnhaus.jpg", "caption": "Symbolbild: Berlin", "credit": "Foto: Mark Ahsmann, CC BY-SA 3.0", "move": "pan", "fx": 0.5, "fy": 0.4 },
+    { "until": 5, "scene": "location", "bg": "geld", "label": "Entschädigung", "place": "nach Marktwert", "pose": "present" },
+    { "until": 6, "scene": "screen", "show": "map", "lat": 52.52, "lon": 13.405, "place": "Berlin", "pose": "point" },
+    { "until": 7, "scene": "screen", "show": "number", "value": "160.000", "label": "Wohnungen", "pose": "present" },
+    { "until": 8, "scene": "location", "bg": "rede", "label": "Investoren-Sicherheit", "place": "Bundesregierung", "pose": "present2" },
+    { "until": 9, "scene": "location", "bg": "parlament", "label": "Linke droht mit Klage", "place": "Artikel 15 GG", "pose": "stand" },
+    { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
