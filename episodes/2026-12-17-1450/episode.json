@@ -1,0 +1,71 @@
+{
+ "title": "EZB erhöht Leitzinsen auf 2,75 Prozent",
+ "date": "17.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "EZB erhöht Leitzinsen"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.11,
+   "lon": 8.7,
+   "place": "Frankfurt",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "ezb-turm.jpg",
+   "caption": "Europäische Zentralbank",
+   "credit": "Foto: Thomas Wolf, CC BY-SA 3.0 de",
+   "move": "in",
+   "fx": 0.6,
+   "fy": 0.4
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "2,75 %",
+   "label": "Einlagensatz",
+   "pose": "present2"
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "number",
+   "value": "3,7 %",
+   "label": "Inflation im November",
+   "pose": "present"
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "kraftwerk",
+   "label": "Teure Energie",
+   "place": "nach Iran-Krieg",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "location",
+   "bg": "geld",
+   "label": "Sparer und Kredite",
+   "place": "Zinsen steigen",
+   "pose": "present"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
