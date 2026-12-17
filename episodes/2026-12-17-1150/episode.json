@@ -1,0 +1,82 @@
+{
+ "title": "EU öffnet letzte Kapitel für Ukraine und Moldau",
+ "date": "17.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "EU öffnet letzte Kapitel"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.85,
+   "lon": 4.35,
+   "place": "Brüssel",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "eu-flaggen.jpg",
+   "caption": "Alle Mitgliedstaaten",
+   "credit": "Foto: DesignRecipe, CC BY 2.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "2",
+   "label": "letzte Blöcke",
+   "pose": "present2"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "konferenz",
+   "label": "Ungarn und Slowakei",
+   "place": "Einwände zurück",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "weizenfeld.jpg",
+   "caption": "Landwirtschaft",
+   "credit": "Foto: www.tOrange.biz, CC BY 2.0",
+   "move": "pan",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 8,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.45,
+   "lon": 30.52,
+   "place": "Kiew",
+   "pose": "point"
+  },
+  {
+   "until": 9,
+   "scene": "location",
+   "bg": "rede",
+   "label": "Formelle Eröffnung",
+   "place": "am Freitag",
+   "pose": "stand"
+  },
+  {
+   "until": 10,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
