@@ -1,0 +1,67 @@
+{
+ "title": "Milliarden-Raketendeal mit Israel",
+ "date": "17.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "koblenz.jpg",
+   "credit": "Foto: Holger Weinandt, CC BY-SA 3.0 de",
+   "pose": "present",
+   "caption": "Koblenz"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.36,
+   "lon": 7.6,
+   "place": "Koblenz",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "baainbw.jpg",
+   "caption": "Beschaffungsamt",
+   "credit": "Foto: Holger Weinandt, CC BY-SA 3.0 de",
+   "move": "in",
+   "fx": 0.4,
+   "fy": 0.5,
+   "place": "Koblenz"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "150 km",
+   "label": "Reichweite",
+   "pose": "present"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "kraftwerk",
+   "label": "Bau in Deutschland",
+   "place": "Elbit und Diehl",
+   "pose": "stand"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "number",
+   "value": "4,3 Mrd. €",
+   "label": "Wert laut Israel",
+   "pose": "present2"
+  },
+  {
+   "until": 7,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}

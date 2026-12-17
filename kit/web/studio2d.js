@@ -238,6 +238,8 @@ function renderShot(g, s, f) {
     const q = TV.screen.quad.map((p) => P(xf, p));
     const scr = drawScreen(s, lf, 1000, 1300); warp(g, scr, q, clamp(lf / 4));
     if (s.pose !== "none") body(g, s.pose || (EP.tone === "serious" ? "stand" : "present"), 900, H - 40, 1.25, f);
+    if (s.show === "photo" && (s.caption || s.place)) tag(g, (s.caption || s.place).toUpperCase(), 48, 210, 58, RED, "#fff", "left", clamp((t - 0.1) / 0.2));
+    if (s.show === "photo" && s.credit) { g.font = font(30); const tw = g.measureText(s.credit).width; g.fillStyle = "rgba(0,0,0,.6)"; rr(g, 30, 1690, tw + 36, 50, 10); g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s.credit, 48, 1716); }
     brandBar(g, 1);
   } else if (s.scene === "location") {
     const xf = bgXf(k, 0.06, s.bg === "hafen" ? -30 : 0); drawBg(g, IMG[`bg/${s.bg}.jpg`], xf);
