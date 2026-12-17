@@ -41,7 +41,9 @@ const normalize = (s) => {
     case "government": return { ...s, scene: "location", bg: s.bg || (/PARLAMENT|BUNDESTAG|GESETZ|ABSTIMM|WAHL/i.test(s.sign || "") ? "parlament" : "rathaus"), label: s.label || s.sign };
     case "city": return { ...s, scene: "location", bg: s.bg || "rathaus", label: s.label || s.sign };
     case "photo": if (!s.src && s.file) s.src = s.file.includes("/") ? s.file : "photos/" + s.file; return s;
-    case "screen": if (s.show === "photo" && !s.src && s.file) s.src = s.file.includes("/") ? s.file : "photos/" + s.file; return s;
+    case "screen":
+      if (s.show === "photo" && Array.isArray(s.files) && s.files.length) { s.srcs = s.files.slice(0, 2).map((f) => f.includes("/") ? f : "photos/" + f); s.src = s.srcs[0]; }
+      if (s.show === "photo" && !s.src && s.file) s.src = s.file.includes("/") ? s.file : "photos/" + s.file; return s;
     default: return s;
   }
 };
@@ -60,7 +62,7 @@ export const load = async () => {
   EMOTIONS.forEach((e) => need.add(`sprites/${e}.png`)); POSES.forEach((p) => need.add(`sprites/body_${p}.png`));
   SHOTS.forEach((s) => { if (s.scene === "location") need.add(`bg/${s.bg}.jpg`); });
   await Promise.all([...need].map(async (p) => { IMG[p] = await loadImg(`${D}/${p}`); }));
-  const photos = [...new Set(SHOTS.filter((s) => s.src).map((s) => s.src))];
+  const photos = [...new Set(SHOTS.flatMap((s) => s.srcs || (s.src ? [s.src] : [])))];
   await Promise.all(photos.map(async (src) => { try { IMG[src] = await loadImg("/" + src); } catch { IMG[src] = null; } }));
   if (SHOTS.some((s) => s.show === "map")) {
     const topo = await j("/node_modules/world-atlas/countries-50m.json");
@@ -178,6 +180,11 @@ function drawWeather(g, s, t, w, h) {
   if (s.label) textBlock(g, s.label, w / 2, h * 0.86, w * 0.86, h * 0.14, Math.round(h * 0.08), YEL, 1);
 }
 function drawPhotoInto(g, s, t, x, y, w, h, inScreen) {
+  if (s.srcs && s.srcs.length === 2) {   // two keywords -> two photos side by side
+    const gap = Math.round(w * 0.012), hw = (w - gap) / 2;
+    s.srcs.forEach((src, i) => drawPhotoInto(g, { ...s, srcs: null, src, fx: (s.fxs || [])[i] ?? 0.5, fy: (s.fys || [])[i] ?? 0.4 }, t, x + i * (hw + gap), y, hw, h, inScreen));
+    g.fillStyle = "#fff"; g.fillRect(x + hw, y, gap, h); return;
+  }
   const img = IMG[s.src];
   if (!img) { g.fillStyle = "#222"; g.fillRect(x, y, w, h); textBlock(g, "FOTO FEHLT", x + w / 2, y + h / 2, w * 0.8, h * 0.3, 80, "#f55"); return; }
   const dur = Math.max(1, (s.b - s.a) / FPS), k = clamp(t / dur), mv = s.move || "in";
