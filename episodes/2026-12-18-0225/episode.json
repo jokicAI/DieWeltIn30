@@ -1,0 +1,17 @@
+{
+ "title": "USA: Verbot chinesischer Autos bis 2042",
+ "date": "18.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  { "until": 1, "scene": "screen", "show": "photo", "files": ["usa.jpg", "china.jpg"], "caption": "USA – China", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present" },
+  { "until": 2, "scene": "screen", "show": "map", "lat": 38.89, "lon": -77.01, "place": "Washington", "pose": "point" },
+  { "until": 3, "scene": "screen", "show": "number", "value": "405 : 7", "label": "Repräsentantenhaus", "pose": "present2" },
+  { "until": 4, "scene": "photo", "file": "capitol.jpg", "caption": "US-Kongress", "credit": "Foto: Noclip, Public domain", "move": "in", "fx": 0.5, "fy": 0.45, "place": "Washington" },
+  { "until": 5, "scene": "location", "bg": "hafen", "label": "Einfuhr, Verkauf, Bau", "place": "bis mind. 2042", "pose": "stand" },
+  { "until": 6, "scene": "location", "bg": "rechenzentrum", "label": "Sorge um Daten", "place": "Befürworter", "pose": "present" },
+  { "until": 8, "scene": "location", "bg": "rede", "label": "Kritik aus China", "place": "Außenministerium", "pose": "stand" },
+  { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Trump muss unterschreiben" },
+  { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+ ]
+}
