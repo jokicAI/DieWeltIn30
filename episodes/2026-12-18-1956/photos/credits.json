@@ -1,0 +1,34 @@
+[
+ {
+  "file": "photos/ukraine.jpg",
+  "author": "Government of Ukraine",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+  "via": "commons",
+  "title": "Flag of Ukraine.svg"
+ },
+ {
+  "file": "photos/moldau.jpg",
+  "author": "Gheorghe Vrabie",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg",
+  "via": "commons",
+  "title": "Flag of Moldova.svg"
+ },
+ {
+  "file": "photos/bruessel.jpg",
+  "author": "EmDee",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+  "via": "commons",
+  "title": "Belgique - Bruxelles - Schuman - Berlaymont - 01.jpg"
+ },
+ {
+  "file": "photos/felder.jpg",
+  "author": "carefulweb",
+  "license": "CC BY-SA 2.0",
+  "source": "https://www.flickr.com/photos/8282860@N02/2716662543",
+  "via": "openverse/flickr",
+  "title": "Ukraine. Flag colors"
+ }
+]

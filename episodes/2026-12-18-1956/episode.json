@@ -1,0 +1,11 @@
+{ "title": "EU öffnet letzte Verhandlungsblöcke für Ukraine und Moldau", "date": "18.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["ukraine.jpg", "moldau.jpg"], "caption": "Ukraine – Moldau", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 50.84, "lon": 4.38, "place": "Brüssel", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "number", "value": "6", "label": "von 6 Blöcken offen", "pose": "point" },
+    { "until": 4, "scene": "location", "bg": "konferenz", "label": "Lange blockiert", "place": "Ungarn", "pose": "stand" },
+    { "until": 5, "scene": "screen", "show": "map", "lat": 50.45, "lon": 30.52, "place": "Kiew", "pose": "present2" },
+    { "until": 6, "scene": "photo", "file": "bruessel.jpg", "caption": "EU-Kommission", "credit": "Foto: EmDee, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 7, "scene": "photo", "file": "felder.jpg", "caption": "Felder in der Ukraine", "credit": "Foto: carefulweb, CC BY-SA 2.0", "move": "pan", "fx": 0.5, "fy": 0.5 },
+    { "until": 8, "scene": "location", "bg": "konferenz", "label": "Beitritt dauert", "place": "noch Jahre", "pose": "present" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
