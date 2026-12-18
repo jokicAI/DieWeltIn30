@@ -1,0 +1,10 @@
+{ "title": "Bundesrat lässt AfD-Verbot prüfen", "date": "18.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "bundesrat.jpg", "caption": "Bundesrat", "credit": "Foto: Jensens, Public domain", "pose": "present" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.5096, "lon": 13.3817, "place": "Berlin", "pose": "point" },
+    { "until": 5, "scene": "location", "bg": "parlament", "label": "Bund-Länder-Gruppe", "place": "Prüfauftrag", "pose": "stand" },
+    { "until": 6, "scene": "screen", "show": "number", "value": "2027", "label": "Ergebnisse bis November", "pose": "present2" },
+    { "until": 7, "scene": "photo", "file": "karlsruhe.jpg", "caption": "Verfassungsgericht", "credit": "Foto: Tobias Helfrich, CC BY-SA 3.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 9, "scene": "location", "bg": "rede", "label": "Position der AfD", "pose": "stand" },
+    { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
