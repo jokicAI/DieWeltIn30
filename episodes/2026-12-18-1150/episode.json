@@ -1,0 +1,16 @@
+{
+ "title": "Bundesrat und die Prüfung eines AfD-Verbots",
+ "date": "18.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "file": "bundesrat.jpg", "caption": "Bundesrat", "credit": "Foto: campsmum / P. Jayne, CC BY 2.0", "pose": "present"},
+  {"until": 2, "scene": "screen", "show": "map", "lat": 52.5096, "lon": 13.3816, "place": "Berlin", "pose": "point"},
+  {"until": 3, "scene": "screen", "show": "number", "value": "10", "label": "Länder stellen Antrag", "pose": "present"},
+  {"until": 4, "scene": "photo", "file": "bundesrat2.jpg", "caption": "Bundesrat, Berlin", "credit": "Foto: Jensens, gemeinfrei", "move": "in", "fx": 0.5, "fy": 0.5},
+  {"until": 5, "scene": "location", "bg": "parlament", "label": "Prüfung bis Nov. 2027", "place": "Arbeitsgruppe", "pose": "stand"},
+  {"until": 6, "scene": "location", "bg": "rede", "label": "Hamburg", "place": "Antragsteller", "pose": "stand"},
+  {"until": 7, "scene": "location", "bg": "rede", "label": "AfD", "place": "Sachsen-Anhalt", "pose": "stand", "side": "left"},
+  {"until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30"}
+ ]
+}
