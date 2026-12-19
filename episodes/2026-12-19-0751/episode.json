@@ -1,0 +1,76 @@
+{
+ "title": "Trump droht Südkorea mit Truppenabzug",
+ "date": "19.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "trump.jpg",
+    "lee.jpg"
+   ],
+   "caption": "Trump – Lee",
+   "credit": "Fotos: Craighead, PD / Rep. Korea, CC BY-SA 2.0",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 26.677,
+   "lon": -80.037,
+   "place": "Palm Beach",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "maralago.jpg",
+   "caption": "Mar-a-Lago, Florida",
+   "credit": "Foto: Jud McCranie, CC BY-SA 4.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.45
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "90 Mrd. $",
+   "label": "US-Handelsdefizit",
+   "pose": "present2"
+  },
+  {
+   "until": 6,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Trump droht mit Abzug"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "map",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "place": "Seoul",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "location",
+   "bg": "rathaus",
+   "label": "Mehr Militärausgaben",
+   "place": "Südkorea",
+   "pose": "stand"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
