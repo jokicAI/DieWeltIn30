@@ -1,0 +1,12 @@
+{ "title": "ICE erfasst Auto bei Potsdam: Zwei Tote", "date": "19.12.2026", "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "ice.jpg", "caption": "ICE (Symbolbild)", "credit": "Foto: Rob Dammers, CC BY 2.0", "pose": "stand" },
+    { "until": 2, "scene": "studio", "emotion": "sad", "headline": "Zwei Tote bei ICE-Unfall" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.385, "lon": 12.99, "place": "Potsdam", "pose": "stand" },
+    { "until": 4, "scene": "photo", "file": "potsdam.jpg", "caption": "Potsdam", "credit": "Foto: Andraszy, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 5, "scene": "screen", "show": "number", "value": "120", "label": "Fahrgäste unverletzt", "pose": "stand" },
+    { "until": 6, "scene": "studio", "emotion": "standard", "headline": "Triebfahrzeug entgleist" },
+    { "until": 7, "scene": "screen", "show": "text", "headline": "Ost-West-Strecke gesperrt", "pose": "stand" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Ermittlungen laufen" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
