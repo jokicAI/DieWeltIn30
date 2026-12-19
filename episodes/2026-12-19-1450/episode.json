@@ -1,0 +1,12 @@
+{ "title": "Zehn Jahre Breitscheidplatz: Berlin gedenkt der Opfer", "date": "19.12.2026", "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "kirche.jpg", "caption": "Breitscheidplatz", "credit": "Foto: T. Efthimiadis, CC BY-SA 2.0", "pose": "stand" },
+    { "until": 2, "scene": "studio", "emotion": "sad", "headline": "Gedenken in Berlin" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.5049, "lon": 13.3353, "place": "Berlin", "pose": "stand" },
+    { "until": 4, "scene": "studio", "emotion": "standard", "headline": "Anschlag am 19.12.2016" },
+    { "until": 5, "scene": "screen", "show": "number", "value": "13", "label": "Todesopfer", "pose": "sad" },
+    { "until": 6, "scene": "photo", "file": "kirche_innen.jpg", "caption": "Gedächtniskirche", "credit": "Foto: Jun Seita, CC BY 2.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Steinmeier erwartet" },
+    { "until": 8, "scene": "screen", "show": "text", "headline": "20:02 Uhr: 13 Glockenschläge", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "sad", "headline": "Die Welt in 30" }
+  ] }
