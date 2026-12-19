@@ -1,0 +1,11 @@
+{ "title": "Bootsunglück vor Lampedusa", "date": "19.12.2026", "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "lampedusa.jpg", "caption": "Lampedusa", "credit": "Foto: Luca Siragusa, CC BY 2.0", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "number", "value": "19", "label": "Tote, 9 Kinder", "pose": "sad" },
+    { "until": 5, "scene": "photo", "file": "lampedusa.jpg", "caption": "Lampedusa, Italien", "credit": "Foto: Luca Siragusa, CC BY 2.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 6, "scene": "screen", "show": "number", "value": "32", "label": "Überlebende", "pose": "stand" },
+    { "until": 7, "scene": "screen", "show": "map", "lat": 35.51, "lon": 12.60, "place": "Lampedusa", "pose": "stand" },
+    { "until": 8, "scene": "location", "bg": "rathaus", "label": "Regierung in Rom", "place": "Italien", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "sad", "headline": "Tödliches Jahr im Mittelmeer" },
+    { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
