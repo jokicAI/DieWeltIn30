@@ -1,0 +1,12 @@
+{ "title": "Sozialproteste in Frankreich", "date": "20.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "frankreich.jpg", "caption": "Frankreich", "credit": "Flagge: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 48.857, "lon": 2.352, "place": "Paris", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "number", "value": "73.000", "label": "Teilnehmer (Ministerium)", "pose": "stand" },
+    { "until": 4, "scene": "photo", "file": "republique.jpg", "caption": "Paris", "credit": "Foto: Pierre-Selim Huard, CC BY 4.0", "move": "in", "fx": 0.5, "fy": 0.45 },
+    { "until": 5, "scene": "screen", "show": "number", "value": "70.000", "label": "Sicherheitskräfte", "pose": "stand" },
+    { "until": 6, "scene": "screen", "show": "number", "value": "662", "label": "Festnahmen", "pose": "stand" },
+    { "until": 7, "scene": "location", "bg": "geld", "label": "Lebenshaltungskosten", "place": "Frankreich", "pose": "stand" },
+    { "until": 8, "scene": "screen", "show": "photo", "file": "innenministerium.jpg", "caption": "Innenministerium", "credit": "Foto: Ibex73, CC BY-SA 4.0", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
