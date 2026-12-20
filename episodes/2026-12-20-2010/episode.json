@@ -1,0 +1,11 @@
+{ "title": "Ebola im Kongo: WHO-Chef fordert Frieden", "date": "20.12.2026", "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "tedros.jpg", "caption": "WHO-Chef Tedros", "credit": "Foto: Derek French/EU-Kommission, CC BY 4.0", "pose": "present" },
+    { "until": 2, "scene": "studio", "emotion": "focused", "headline": "Ebola im Kongo" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": -1.68, "lon": 29.22, "place": "Ostkongo", "pose": "point" },
+    { "until": 4, "scene": "screen", "show": "number", "value": "13.566", "label": "Fälle, 6.800 Tote", "pose": "stand" },
+    { "until": 5, "scene": "photo", "file": "goma.jpg", "caption": "Goma, Ostkongo", "credit": "Foto: Dieulaisevambesa, CC BY-SA 4.0", "move": "pan", "fx": 0.5, "fy": 0.5 },
+    { "until": 6, "scene": "studio", "emotion": "sad", "headline": "Zentrum erneut angegriffen" },
+    { "until": 8, "scene": "screen", "show": "text", "headline": "Frieden ist die beste Medizin", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
