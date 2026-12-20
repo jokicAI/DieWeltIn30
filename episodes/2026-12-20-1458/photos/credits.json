@@ -1,0 +1,26 @@
+[
+ {
+  "file": "photos/libanon.jpg",
+  "author": "Henri Pharaon",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Lebanon.svg",
+  "via": "commons",
+  "title": "Flag of Lebanon.svg"
+ },
+ {
+  "file": "photos/serail.jpg",
+  "author": "Pjposullivan1",
+  "license": "CC BY-SA 2.0",
+  "source": "https://www.flickr.com/photos/125254216@N06/36419150631",
+  "via": "openverse/flickr",
+  "title": "Grand Serail, Government Palace, Beirut"
+ },
+ {
+  "file": "photos/beirut.jpg",
+  "author": "August Hänninen",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Beirut_Picture.jpg",
+  "via": "commons",
+  "title": "Beirut Picture.jpg"
+ }
+]

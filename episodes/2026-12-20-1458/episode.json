@@ -1,0 +1,11 @@
+{ "title": "Libanon: Größte Hisbollah-Kundgebung gegen die Regierung", "date": "20.12.2026", "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "libanon.jpg", "caption": "Libanon", "credit": "Flagge: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 33.8938, "lon": 35.5018, "place": "Beirut", "pose": "point" },
+    { "until": 3, "scene": "screen", "show": "number", "value": "150.000", "label": "Anhänger in Beirut", "pose": "present" },
+    { "until": 4, "scene": "studio", "emotion": "focused", "headline": "Auslöser: Sprengstofffund" },
+    { "until": 5, "scene": "location", "bg": "parlament", "label": "Fall vor Sondergericht", "place": "Libanon", "pose": "stand" },
+    { "until": 6, "scene": "photo", "file": "beirut.jpg", "caption": "Beirut", "credit": "Foto: August Hänninen, gemeinfrei", "move": "pan", "fx": 0.5, "fy": 0.5 },
+    { "until": 7, "scene": "photo", "file": "serail.jpg", "caption": "Regierungssitz Beirut", "credit": "Foto: Pjposullivan1, CC BY-SA 2.0", "move": "in", "fx": 0.4, "fy": 0.55 },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
