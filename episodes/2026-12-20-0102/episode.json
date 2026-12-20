@@ -1,0 +1,11 @@
+{ "title": "Proteste in Tel Aviv", "date": "20.12.2026", "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["netanjahu.jpg", "eisenkot.jpg"], "caption": "Netanjahu – Eisenkot", "credit": "Fotos: A. Ohayon / Y. Trudler, CC BY-SA 3.0", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 32.08, "lon": 34.78, "place": "Tel Aviv", "pose": "stand" },
+    { "until": 3, "scene": "photo", "file": "ayalon.jpg", "caption": "Ayalon-Autobahn", "credit": "Foto: Duncanil, gemeinfrei", "move": "pan", "fx": 0.5, "fy": 0.5 },
+    { "until": 4, "scene": "screen", "show": "number", "value": "29", "label": "verletzte Polizisten", "pose": "stand" },
+    { "until": 5, "scene": "screen", "show": "photo", "file": "netanjahu.jpg", "caption": "Benjamin Netanjahu", "credit": "Foto: Avi Ohayon, CC BY-SA 3.0", "pose": "stand" },
+    { "until": 6, "scene": "location", "bg": "parlament", "label": "Koalition", "place": "Knesset", "pose": "stand" },
+    { "until": 7, "scene": "screen", "show": "photo", "file": "eisenkot.jpg", "caption": "Gadi Eisenkot", "credit": "Foto: Yahav Trudler, CC BY-SA 3.0", "pose": "stand" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
