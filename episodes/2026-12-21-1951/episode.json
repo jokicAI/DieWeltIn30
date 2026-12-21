@@ -1,0 +1,87 @@
+{
+ "title": "Selenskyj-Rivale Saluschnyj reicht Rücktritt ein",
+ "date": "21.12.2026",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "saluschnyj.jpg",
+    "selenskyj.jpg"
+   ],
+   "fxs": [
+    0.59,
+    0.5
+   ],
+   "fys": [
+    0.25,
+    0.3
+   ],
+   "caption": "Saluschnyj – Selenskyj",
+   "credit": "Fotos: Arno1Mikkor / president.gov.ua, CC BY 4.0",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "photo",
+   "file": "london.jpg",
+   "caption": "London",
+   "credit": "Foto: Terry Ott, CC BY 2.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.45,
+   "lon": 30.52,
+   "place": "Kiew",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "photo",
+   "file": "saluschnyj.jpg",
+   "caption": "Walerij Saluschnyj",
+   "credit": "Foto: Arno1Mikkor, CC BY 4.0",
+   "move": "in",
+   "fx": 0.59,
+   "fy": 0.3
+  },
+  {
+   "until": 5,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Beraterin: Druck wuchs"
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "selenskyj.jpg",
+   "caption": "Wolodymyr Selenskyj",
+   "credit": "Foto: president.gov.ua, CC BY 4.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.35
+  },
+  {
+   "until": 8,
+   "scene": "location",
+   "bg": "parlament",
+   "label": "Kriegsrecht gilt",
+   "place": "Vorerst keine Wahl",
+   "pose": "stand"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
