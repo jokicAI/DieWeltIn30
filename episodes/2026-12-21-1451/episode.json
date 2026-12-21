@@ -1,0 +1,76 @@
+{
+ "title": "KI-Agenten planen Hochzeit – OpenAI schaltet Modell ab",
+ "date": "21.12.2026",
+ "bed": "standard",
+ "tone": "light",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "openai.jpg",
+   "caption": "OpenAI",
+   "credit": "Foto: Jernej Furman, CC BY 2.0",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "studio",
+   "emotion": "astonished",
+   "headline": "KI plant virtuelle Hochzeit"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "map",
+   "lat": 37.77,
+   "lon": -122.42,
+   "place": "Kalifornien",
+   "pose": "present"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "rechenzentrum",
+   "label": "Lieder statt Chips",
+   "place": "KI-Agenten",
+   "pose": "present2"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "number",
+   "value": "15.000",
+   "label": "Nachrichten (rund)",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "wafer.jpg",
+   "caption": "Auftrag: Computerchips",
+   "credit": "Foto: Peellden, CC BY-SA 3.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Kein Schaden bekannt"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "KI-Modell abgeschaltet"
+  },
+  {
+   "until": 10,
+   "scene": "studio",
+   "emotion": "happy",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
