@@ -1,0 +1,10 @@
+{ "title": "Krim-Brücke: Verkehr nach neuem Angriff gestoppt", "date": "21.12.2026", "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "krimbruecke_a.jpg", "caption": "Krim-Brücke (Archiv)", "credit": "Foto: Alexxx1979, CC BY-SA 4.0", "pose": "stand" },
+    { "until": 2, "scene": "screen", "show": "number", "value": "über 200", "label": "Drohnen und Raketen", "pose": "stand" },
+    { "until": 4, "scene": "screen", "show": "map", "lat": 45.31, "lon": 36.51, "place": "Krim-Brücke", "pose": "stand" },
+    { "until": 5, "scene": "photo", "file": "krimbruecke_b.jpg", "caption": "Krim-Brücke (Archiv)", "credit": "Foto: Alexxx1979, CC BY-SA 4.0", "move": "in", "fx": 0.4, "fy": 0.5 },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Kiew und Moskau uneins" },
+    { "until": 8, "scene": "screen", "show": "text", "headline": "Waffenruhe ab 24. Dezember", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
