@@ -1,0 +1,12 @@
+{ "title": "US-Kongress erschwert Chip-Exporte nach China", "date": "22.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["usa.jpg", "china.jpg"], "caption": "USA – China", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 38.89, "lon": -77.01, "place": "Washington", "pose": "point" },
+    { "until": 4, "scene": "screen", "show": "number", "value": "331", "label": "Ja-Stimmen, 0 dagegen", "pose": "present2" },
+    { "until": 5, "scene": "photo", "file": "chip.jpg", "caption": "Symbolbild: Mikrochip", "credit": "Foto: NASA, gemeinfrei", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 6, "scene": "screen", "show": "map", "lat": 51.42, "lon": 5.40, "place": "Veldhoven", "pose": "point" },
+    { "until": 7, "scene": "location", "bg": "konferenz", "label": "Kritik: NL und EU", "place": "unnötig, unklug", "pose": "stand" },
+    { "until": 8, "scene": "location", "bg": "rede", "label": "China droht mit", "place": "Gegenmaßnahmen", "pose": "stand" },
+    { "until": 9, "scene": "location", "bg": "rathaus", "label": "Trump muss", "place": "unterschreiben", "pose": "stand" },
+    { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
