@@ -1,0 +1,12 @@
+{ "title": "Eisenkot trifft Trump: Erstes Treffen in Mar-a-Lago", "date": "22.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["eisenkot.jpg", "trump.jpg"], "fys": [0.3, 0.3], "caption": "Eisenkot – Trump", "credit": "Fotos: Y. Trudler CC BY-SA 3.0; S. Craighead PD", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 26.677, "lon": -80.037, "place": "Palm Beach", "pose": "point" },
+    { "until": 3, "scene": "photo", "file": "maralago.jpg", "caption": "Mar-a-Lago, Florida", "credit": "Foto: Jud McCranie, CC BY-SA 4.0", "move": "in", "fx": 0.6, "fy": 0.45 },
+    { "until": 4, "scene": "screen", "show": "number", "value": "23 Uhr", "label": "deutscher Zeit", "pose": "present2" },
+    { "until": 5, "scene": "screen", "show": "map", "lat": 35.69, "lon": 51.39, "place": "Teheran", "pose": "stand" },
+    { "until": 6, "scene": "location", "bg": "konferenz", "label": "Ziel: keine Atombombe", "place": "für Teheran", "pose": "stand" },
+    { "until": 7, "scene": "location", "bg": "rede", "label": "Teheran bestreitet", "place": "solche Pläne", "pose": "stand" },
+    { "until": 8, "scene": "screen", "show": "text", "headline": "Friedensplan für Gaza", "pose": "present" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
