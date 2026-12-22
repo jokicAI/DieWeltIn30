@@ -11,9 +11,11 @@ wt = None
 if al:  # word start times from character alignment
     txt = ''.join(al['characters']); st = al['character_start_times_seconds']; wt = [(m.group(), st[m.start()]) for m in re.finditer(r'\S+', txt)]
 wi = 0
-for p in P:
+opener = json.load(open('work/episode.json')).get('opener', False)  # the opener graphic already shows phrase 0
+for n, p in enumerate(P):
     ws = p['text'].split(); chunks = []; cur = []
     for w in ws:
+        if cur and len(' '.join(cur + [w]).rstrip(',.:;')) > 22: chunks.append(cur); cur = []  # keep captions inside the frame
         cur.append(w)
         if len(cur) >= 3 or w[-1] in ',.:?!' or (len(cur) == 2 and sum(map(len, cur)) > 14): chunks.append(cur); cur = []
     if cur: chunks.append(cur)
@@ -21,7 +23,8 @@ for p in P:
     for c in chunks:
         if wt and wi < len(wt): t = wt[wi][1]
         d = (p['end'] - p['start']) * sum(syl(w) for w in c) / tot
-        ev.append([t, t + d, ' '.join(c).rstrip(',.:;').upper()]); t += d; wi += len(c)
+        if not (opener and n == 0): ev.append([t, t + d, ' '.join(c).rstrip(',.:;').upper()])
+        t += d; wi += len(c)
 for i in range(len(ev)): ev[i][1] = min(ev[i + 1][0] if i + 1 < len(ev) else D, ev[i][1] + 0.35)
 H = """[Script Info]
 ScriptType: v4.00+

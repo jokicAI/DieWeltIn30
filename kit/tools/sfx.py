@@ -22,6 +22,9 @@ def norm(s):  # design v2 scene names -> sound roles
     return sc
 for s in ep['shots']: s['scene'] = norm(s)
 prev = 0; last = None
+if ep.get('opener') and not serious:  # catchphrase hit + pop when the hook text lands
+    place(thunk(), 0.0, 0.9); place(ting(1175, 0.4), 0.02, 0.4)
+    if len(P) > 1: place(pop(), max(0, P[1]['start'] - 0.05), 0.5)
 for i, s in enumerate(ep['shots']):
     a = 0 if i == 0 else max(0, P[min(prev, len(P) - 1)]['start'] - 0.1); prev = s['until']
     if i and s['scene'] != last: place(whoosh(0.35), a - 0.12, 0.6)

@@ -245,7 +245,7 @@ function renderShot(g, s, f) {
     const q = TV.screen.quad.map((p) => P(xf, p));
     const scr = drawScreen(s, lf, 1000, 1300); warp(g, scr, q, clamp(lf / 4));
     if (s.pose !== "none") body(g, s.pose || (EP.tone === "serious" ? "stand" : "present"), 900, H - 40, 1.25, f);
-    if (s.show === "photo" && (s.caption || s.place)) tag(g, (s.caption || s.place).toUpperCase(), 48, 210, 58, RED, "#fff", "left", clamp((t - 0.1) / 0.2));
+    if (s.show === "photo" && (s.caption || s.place) && !(s.i === 0 && EP.hook)) tag(g, (s.caption || s.place).toUpperCase(), 48, 210, 58, RED, "#fff", "left", clamp((t - 0.1) / 0.2));
     if (s.show === "photo" && s.credit) { g.font = font(30); const tw = g.measureText(s.credit).width; g.fillStyle = "rgba(0,0,0,.6)"; rr(g, 30, 1690, tw + 36, 50, 10); g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s.credit, 48, 1716); }
     brandBar(g, 1);
   } else if (s.scene === "location") {
@@ -278,6 +278,41 @@ const studioT = (s, f) => { const r = studioRun(s); let e = s.i; while (e < SHOT
 const headlineAge = (s, f) => { let i = s.i; while (i > 0 && SHOTS[i - 1].scene === "studio" && sameBg(SHOTS[i - 1], s) && SHOTS[i - 1].headline === s.headline && SHOTS[i - 1].banner === s.banner) i--; return f - SHOTS[i].a; };
 const emotionAge = (s, f) => { const p = SHOTS[s.i - 1]; return p && p.scene === "studio" && sameBg(p, s) && p.emotion !== s.emotion ? f - s.a : 99; };
 
+// ---------- opener (catchphrase + hook text) and follow hint ----------
+// EP.opener: true -> phrase 0 is the catchphrase; EP.hook: string or [line1, line2]; EP.follow: string on the last shot
+function octagon(g, r) { g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }
+function fitLine(g, txt, x, y, px, maxW, fill) {
+  g.font = font(px); const w = g.measureText(txt).width; if (w > maxW) g.font = font(Math.floor(px * maxW / w));
+  g.fillStyle = fill; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, x, y);
+}
+function drawOpener(g, f) {
+  const end = Math.round((PH[1] ? PH[1].start : PH[0].end) * FPS) - 2, serious = EP.tone === "serious";
+  if (f < end) {
+    g.fillStyle = "rgba(8,14,34,.5)"; g.fillRect(0, 0, W, H);
+    const out = clamp((f - (end - 5)) / 5), hit = Math.exp(-f / 3.5), sc = (1 + 0.16 * hit) * (1 - 0.25 * out);
+    g.save(); g.globalAlpha = 1 - out; g.translate(W / 2 + Math.sin(f * 2.4) * 16 * hit, 800); g.scale(sc, sc);
+    if (!serious) {
+      g.rotate(-0.05); octagon(g, 430); g.fillStyle = "#fff"; g.fill(); octagon(g, 396); g.fillStyle = RED; g.fill();
+      fitLine(g, "STOPP!", 0, -20, 190, 640, "#fff");
+      g.fillStyle = NAVY; rr(g, -330, 110, 660, 130, 18); g.fill(); fitLine(g, "30 SEKUNDEN", 0, 178, 82, 600, "#fff");
+    } else { g.fillStyle = NAVY; rr(g, -400, -110, 800, 220, 24); g.fill(); fitLine(g, "30 SEKUNDEN", 0, 4, 110, 720, "#fff"); }
+    g.restore(); return;
+  }
+  const b = SHOTS[0].b; if (!EP.hook || f >= b) return;
+  const lines = (Array.isArray(EP.hook) ? EP.hook : [EP.hook]).slice(0, 2), k = serious ? clamp((f - end) / 6) : outBack(clamp((f - end) / 7));
+  lines.forEach((l, i) => {
+    g.save(); g.translate(W / 2, 250 + i * 142); g.scale(k, k); g.font = font(92);
+    const w = Math.min(960, g.measureText(l.toUpperCase()).width) + 60;
+    g.fillStyle = i ? "#fff" : RED; rr(g, -w / 2, -66, w, 132, 14); g.fill(); fitLine(g, l.toUpperCase(), 0, 4, 92, 960, i ? NAVY : "#fff"); g.restore();
+  });
+}
+function drawFollow(g, f) {
+  const s = SHOTS[SHOTS.length - 1]; if (f < s.a + 7) return;
+  const k = outBack(clamp((f - s.a - 7) / 8)); g.save(); g.translate(W / 2, 1690); g.scale(k, k);
+  g.font = font(46); const w = Math.min(900, g.measureText(EP.follow.toUpperCase()).width) + 80;
+  g.fillStyle = "#fff"; rr(g, -w / 2, -50, w, 100, 50); g.fill(); fitLine(g, EP.follow.toUpperCase(), 0, 3, 46, 900, RED); g.restore();
+}
+
 export const renderFrame = (f) => {
   const i = SHOTS.findIndex((s) => f >= s.a && f < s.b); const s = SHOTS[i < 0 ? SHOTS.length - 1 : i];
   const prev = SHOTS[s.i - 1], T = 7, lf = f - s.a;
@@ -288,5 +323,6 @@ export const renderFrame = (f) => {
     ctx.save(); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.filter = `blur(${blur.toFixed(1)}px)`;
     ctx.drawImage(BUF[0], -dx, 0); ctx.drawImage(BUF[1], W - dx, 0); ctx.restore();
   } else { renderShot(BUF[1].getContext("2d"), s, f); ctx.drawImage(BUF[1], 0, 0); }
+  ctx.save(); if (EP.opener) drawOpener(ctx, f); if (EP.follow) drawFollow(ctx, f); ctx.restore();
 };
 export const total = () => TOTAL;
