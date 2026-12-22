@@ -1,0 +1,9 @@
+{ "title": "AfD-Verbot: Merz lehnt Arbeitsgruppe mit den Ländern ab", "date": "22.12.2026", "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "kanzleramt.jpg", "caption": "Kanzleramt Berlin", "credit": "Foto: Martin Künzel, CC BY-SA 3.0", "pose": "present" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 52.51, "lon": 13.38, "place": "Berlin", "pose": "point" },
+    { "until": 4, "scene": "screen", "show": "number", "value": "12", "label": "von 16 Ländern dafür", "pose": "present2" },
+    { "until": 5, "scene": "location", "bg": "rathaus", "label": "Kanzler Merz", "place": "Länder allein", "pose": "stand" },
+    { "until": 6, "scene": "location", "bg": "parlament", "label": "AfD: Angriff auf", "place": "die Opposition", "pose": "stand" },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
