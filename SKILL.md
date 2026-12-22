@@ -60,7 +60,7 @@ Total time budget 4 min (`PHOTO_BUDGET`). Then **look at `photos/contact.jpg`** 
 
 ## Stage 2: Script (German, spoken)
 Target **52–60 words** (the connector voice speaks ≈ 1.8 words/s; ≈ 30 s). Formula:
-1. **Hook** — the news in one sentence, no setup ("In Japan gibt es jetzt eine Behörde nur für Einsamkeit.").
+1. **Hook** — the strongest fact of the story as the very first sentence (Wunsch des Nutzers, 22.12.2026: kein fester Spruch, sofort die Nachricht). At most ~8 words, best-known name first, conflict/decision/consequence as the verb, no date, no setup, no greeting ("Trump stoppt das Epstein-Gesetz per Veto."). Everyday topics: say what it means for people ("Tanken wird ab Januar gedeckelt."). It must be fully carried by the sources: no exaggeration, no open question the episode does not answer, no clickbait. Deaths/disasters: plain and sober.
 2. **Wo/Wer/Wann** — one concrete line.
 3. **Fakten** — 2–3 short sentences, one key number.
 4. **Einordnung** — why it matters / what happens next, neutral.
@@ -82,7 +82,7 @@ ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). 
 
 ## Stage 5: Episode (`work/episode.json`) — no new code per episode
 ```json
-{ "title": "…", "date": "15.12.2026", "bed": "breaking|standard|happy|sad", "tone": "neutral|light|serious",
+{ "title": "…", "date": "15.12.2026", "hook": ["Trump stoppt Gesetz", "Veto zu Epstein-Akten"], "follow": "Jetzt folgen: täglich neu", "bed": "breaking|standard|happy|sad", "tone": "neutral|light|serious",
   "shots": [ { "until": 2, "scene": "studio", "emotion": "breaking", "banner": "Eilmeldung", "headline": "Kurze Schlagzeile" },
              { "until": 3, "scene": "screen", "show": "map", "lat": 52.44, "lon": 30.98, "place": "Gomel" },
              { "until": 4, "scene": "photo", "file": "gomel.jpg", "caption": "Gomel", "credit": "Foto: I. Tkachiov, CC BY-SA 4.0", "move": "in|out|pan", "fx": 0.5, "fy": 0.4 },
@@ -94,6 +94,8 @@ ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). 
              { "until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
 ```
 - `until` = index of the first phrase **after** the shot (shots are contiguous; the last `until` = number of phrases). A shot starts 3 frames before its first phrase. `date` shows in the red bar.
+- **`hook` (Pflicht):** 1–2 short lines, ≤ 21 characters each, shown big at the top of shot 1 (red line = news, white line = what it is about). Not a copy of the spoken sentence, but the same fact. Replaces the `caption` tag in shot 1, so the names must be clear from the hook or the voice. Readable from frame 0 because Instagram uses that frame as cover: frame 0 belongs in the still check.
+- **`follow` (Pflicht):** `"Jetzt folgen: täglich neu"`, pill on the last shot. Omit it for stories with deaths or disasters.
 - **Scenes:**
   - `studio` — reporter bust at the desk, `headline` (≤ 28 characters reads best) on the TV above. `banner` or emotion `breaking` switches to the red breaking-news studio. Consecutive studio shots stay in one continuous shot: a new emotion pops, a new headline animates in.
   - `screen` — big curved studio screen, reporter standing at the right (`pose`). `show`: `map` (lat, lon, place — globe turns and zooms in, pin drops), `number` (value counts up, label), `photo` (file, credit), `weather` (kind, label), `text` (headline).
@@ -115,7 +117,7 @@ ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). 
 - Texts on screens/tags are short German, correctly spelled. `place` ≤ 16 characters, `label` ≤ 22.
 
 ## Stage 6: Look check
-`node render.mjs stills/a "<middle frame of every shot>"` then `python3 sheet.py stills/a stills/sheet.jpg 8` and look at it: text fits its screen/tag, the pin and place tag are visible, the reporter does not hide screen text, the photo credit is fully readable, no "FOTO FEHLT", no empty frames. Fix only `episode.json` (shorter text, other scene). Scheduled runs don't send the sheet; manual runs send it before the long render.
+`node render.mjs stills/a "0,<middle frame of every shot>"` then `python3 sheet.py stills/a stills/sheet.jpg 8` and look at it: text fits its screen/tag, the pin and place tag are visible, the reporter does not hide screen text, the photo credit is fully readable, no "FOTO FEHLT", no empty frames. Fix only `episode.json` (shorter text, other scene). Scheduled runs don't send the sheet; manual runs send it before the long render.
 
 ## Stage 7: Render + sound + finish
 - `node render.mjs frames all > render.log 2>&1` (design v2: ~0.1 s/frame → ~2 min for 30 s). `RESUME=1` continues after an interruption.
@@ -123,6 +125,8 @@ ElevenLabs connector as described under "Voice" → `voice.mp3` (no alignment). 
 - `python3 mix.py voice.mp3 kit/beds/<bed>.mp3 sfx.wav` → `mix.wav`. Confirm it prints music **−6.0 dB vs voice** and SFX ≤ −6 dB.
 - `python3 subs.py` → `subs.ass` (`--align alignment.json` only on the API fallback) (2–3 word caption chunks, white, dark outline). Numbers spelled out for the voice ("tausendsiebenhundertzwei") become tiny captions: replace those caption lines in `subs.ass` with digits ("1.702 KRIEGSGEFANGENE", "DEM 15. DEZEMBER"), timing unchanged.
 - `bash finish.sh "<Titel>"` → `out/<Titel>.mp4` (−14 LUFS, −1 dBFS limiter, H.264 CRF 17, captions burned in) + `out/qa_sheet.jpg`. Look at the QA sheet; frozen spans ≥ 0.4 s or black frames need a fix.
+
+- **Titelbild (Pflicht, Wunsch des Nutzers, 22.12.2026):** `node render.mjs out cover` → `out/cover.jpg` (1080x1920, < 2 MB): photo(s) of shot 1 + `hook` text + reporter, everything important inside the 3:4 crop of the Instagram grid. Look at it: faces not covered by text or cropped, text readable at small size. Adjust `fxs`/`fys` (two photos) or `fx`/`fy` (one photo) in shot 1 if a face sits badly. Save as `episodes/<ordner>/cover.jpg`. Instagram: `cover_url` when creating the Reel (cannot be changed later through the API). YouTube: set it as thumbnail right after the upload.
 
 ## Stage 8: Deliver for manual upload (the user posts himself)
 Send the MP4 with SendUserFile (status proactive) and one SendUserMessage containing, ready to copy:

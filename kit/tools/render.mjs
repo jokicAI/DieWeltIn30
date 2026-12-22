@@ -6,7 +6,8 @@ const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'applic
 const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); });
 await new Promise((res) => srv.listen(0, res)); const port = srv.address().port;
 const frames = []; const ALL = spec === 'all';
-if (!ALL) for (const part of spec.split(',')) { if (part.includes('-')) { const [a, b] = part.split('-').map(Number); for (let i = a; i <= b; i++) frames.push(i); } else frames.push(Number(part)); }
+const COVER = spec === 'cover'; if (COVER) frames.push(-1);  // node render.mjs out cover -> out/cover.jpg
+if (!ALL && !COVER) for (const part of spec.split(',')) { if (part.includes('-')) { const [a, b] = part.split('-').map(Number); for (let i = a; i <= b; i++) frames.push(i); } else frames.push(Number(part)); }
 fs.mkdirSync(out, { recursive: true });
 const EXE = process.env.CHROME || (() => { for (const d of fs.existsSync('/opt/pw-browsers') ? fs.readdirSync('/opt/pw-browsers').sort().reverse() : []) { const p = `/opt/pw-browsers/${d}/chrome-headless-shell-linux64/chrome-headless-shell`; if (fs.existsSync(p)) return p; } return undefined; })();
 const browser = await chromium.launch({ executablePath: EXE, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
@@ -18,9 +19,9 @@ await page.waitForFunction('window.ready === true', null, { timeout: 300000 });
 if (ALL) { const T = await page.evaluate(() => window.TOTAL); for (let i = 0; i < T; i++) frames.push(i); }
 const t0 = Date.now(); let n = 0;
 for (const f of frames) {
-  const fn = path.join(out, `f${String(f).padStart(4, '0')}.jpg`);
+  const fn = path.join(out, COVER ? 'cover.jpg' : `f${String(f).padStart(4, '0')}.jpg`);
   if (process.env.RESUME && fs.existsSync(fn)) continue;
-  const url = await page.evaluate((f) => { window.renderFrame(f); return document.querySelector('canvas').toDataURL('image/jpeg', 0.95); }, f);
+  const url = await page.evaluate((f) => { window.renderFrame(f); return document.querySelector('canvas').toDataURL('image/jpeg', f === -1 ? 0.88 : 0.95); }, f);
   fs.writeFileSync(fn, Buffer.from(url.split(',')[1], 'base64')); n++;
   if (n % 10 === 0 || n === 1) console.log(`frame ${f} done, ${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame`);
 }

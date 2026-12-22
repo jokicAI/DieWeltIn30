@@ -243,7 +243,7 @@ function renderShot(g, s, f) {
   } else if (s.scene === "screen") {
     const xf = bgXf(k, 0.03, -10); drawBg(g, IMG["bg/screen.jpg"], xf);
     const q = TV.screen.quad.map((p) => P(xf, p));
-    const scr = drawScreen(s, lf, 1000, 1300); warp(g, scr, q, clamp(lf / 4));
+    const scr = drawScreen(s, lf, 1000, 1300); warp(g, scr, q, s.i === 0 ? 1 : clamp(lf / 4)); // shot 1 is complete from frame 0 (cover image)
     if (s.pose !== "none") body(g, s.pose || (EP.tone === "serious" ? "stand" : "present"), 900, H - 40, 1.25, f);
     if (s.show === "photo" && (s.caption || s.place) && !(s.i === 0 && EP.hook)) tag(g, (s.caption || s.place).toUpperCase(), 48, 210, 58, RED, "#fff", "left", clamp((t - 0.1) / 0.2));
     if (s.show === "photo" && s.credit) { g.font = font(30); const tw = g.measureText(s.credit).width; g.fillStyle = "rgba(0,0,0,.6)"; rr(g, 30, 1690, tw + 36, 50, 10); g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(s.credit, 48, 1716); }
@@ -278,33 +278,22 @@ const studioT = (s, f) => { const r = studioRun(s); let e = s.i; while (e < SHOT
 const headlineAge = (s, f) => { let i = s.i; while (i > 0 && SHOTS[i - 1].scene === "studio" && sameBg(SHOTS[i - 1], s) && SHOTS[i - 1].headline === s.headline && SHOTS[i - 1].banner === s.banner) i--; return f - SHOTS[i].a; };
 const emotionAge = (s, f) => { const p = SHOTS[s.i - 1]; return p && p.scene === "studio" && sameBg(p, s) && p.emotion !== s.emotion ? f - s.a : 99; };
 
-// ---------- opener (catchphrase + hook text) and follow hint ----------
-// EP.opener: true -> phrase 0 is the catchphrase; EP.hook: string or [line1, line2]; EP.follow: string on the last shot
-function octagon(g, r) { g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }
+// ---------- hook text on shot 1 + follow hint on the last shot ----------
+// EP.hook: string or [line1, line2], readable from frame 0 (also the cover frame); EP.follow: string
 function fitLine(g, txt, x, y, px, maxW, fill) {
   g.font = font(px); const w = g.measureText(txt).width; if (w > maxW) g.font = font(Math.floor(px * maxW / w));
   g.fillStyle = fill; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, x, y);
 }
-function drawOpener(g, f) {
-  const end = Math.round((PH[1] ? PH[1].start : PH[0].end) * FPS) - 2, serious = EP.tone === "serious";
-  if (f < end) {
-    g.fillStyle = "rgba(8,14,34,.5)"; g.fillRect(0, 0, W, H);
-    const out = clamp((f - (end - 5)) / 5), hit = Math.exp(-f / 3.5), sc = (1 + 0.16 * hit) * (1 - 0.25 * out);
-    g.save(); g.globalAlpha = 1 - out; g.translate(W / 2 + Math.sin(f * 2.4) * 16 * hit, 800); g.scale(sc, sc);
-    if (!serious) {
-      g.rotate(-0.05); octagon(g, 430); g.fillStyle = "#fff"; g.fill(); octagon(g, 396); g.fillStyle = RED; g.fill();
-      fitLine(g, "STOPP!", 0, -20, 190, 640, "#fff");
-      g.fillStyle = NAVY; rr(g, -330, 110, 660, 130, 18); g.fill(); fitLine(g, "30 SEKUNDEN", 0, 178, 82, 600, "#fff");
-    } else { g.fillStyle = NAVY; rr(g, -400, -110, 800, 220, 24); g.fill(); fitLine(g, "30 SEKUNDEN", 0, 4, 110, 720, "#fff"); }
-    g.restore(); return;
-  }
-  const b = SHOTS[0].b; if (!EP.hook || f >= b) return;
-  const lines = (Array.isArray(EP.hook) ? EP.hook : [EP.hook]).slice(0, 2), k = serious ? clamp((f - end) / 6) : outBack(clamp((f - end) / 7));
+function drawHook(g, f) {
+  const b = SHOTS[0].b; if (f >= b) return;
+  const lines = (Array.isArray(EP.hook) ? EP.hook : [EP.hook]).slice(0, 2), serious = EP.tone === "serious";
+  const k = serious ? 1 : 1 + 0.07 * Math.exp(-f / 3); g.globalAlpha = 1 - clamp((f - (b - 4)) / 4);
   lines.forEach((l, i) => {
     g.save(); g.translate(W / 2, 250 + i * 142); g.scale(k, k); g.font = font(92);
-    const w = Math.min(960, g.measureText(l.toUpperCase()).width) + 60;
-    g.fillStyle = i ? "#fff" : RED; rr(g, -w / 2, -66, w, 132, 14); g.fill(); fitLine(g, l.toUpperCase(), 0, 4, 92, 960, i ? NAVY : "#fff"); g.restore();
+    const w = Math.min(880, g.measureText(l.toUpperCase()).width) + 60;
+    g.fillStyle = i ? "#fff" : RED; rr(g, -w / 2, -66, w, 132, 14); g.fill(); fitLine(g, l.toUpperCase(), 0, 4, 92, 880, i ? NAVY : "#fff"); g.restore();
   });
+  g.globalAlpha = 1;
 }
 function drawFollow(g, f) {
   const s = SHOTS[SHOTS.length - 1]; if (f < s.a + 7) return;
@@ -313,7 +302,31 @@ function drawFollow(g, f) {
   g.fillStyle = "#fff"; rr(g, -w / 2, -50, w, 100, 50); g.fill(); fitLine(g, EP.follow.toUpperCase(), 0, 3, 46, 900, RED); g.restore();
 }
 
+// ---------- cover image (renderFrame(-1)): everything important sits inside the 3:4 profile-grid crop (y 240-1680) ----------
+function drawCover(g) {
+  const s = SHOTS[0], srcs = (s.srcs || (s.src ? [s.src] : [])).filter((p) => IMG[p]), n = srcs.length;
+  if (n) srcs.forEach((p, i) => {
+    const im = IMG[p], x = i * W / n, w = W / n, h = 1500, y = 200, sc = Math.max(w / im.width, h / im.height);
+    const fx = (s.fxs && s.fxs[i]) ?? s.fx ?? 0.5, fy = (s.fys && s.fys[i]) ?? s.fy ?? 0.3, dw = im.width * sc, dh = im.height * sc;
+    g.save(); g.beginPath(); g.rect(x, 0, w, H); g.clip();
+    g.filter = "blur(40px)"; const big = Math.max(w / im.width, H / im.height) * 1.2; g.drawImage(im, x + w / 2 - im.width * big / 2, H / 2 - im.height * big / 2, im.width * big, im.height * big); g.filter = "none";
+    g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(im, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh); g.restore();
+  }); else drawBg(g, IMG["bg/studio.jpg"], bgXf(0, 0));
+  if (n > 1) { g.fillStyle = "#fff"; g.fillRect(W / 2 - 5, 0, 10, H); }
+  const gr = g.createLinearGradient(0, 850, 0, 1500); gr.addColorStop(0, "rgba(8,14,34,0)"); gr.addColorStop(1, "rgba(8,14,34,.92)"); g.fillStyle = gr; g.fillRect(0, 850, W, H - 850);
+  g.save(); g.beginPath(); g.rect(0, 0, W, 1420); g.clip(); body(g, "stand", 890, 1700, 1.05, 0); g.restore();
+  const gt = g.createLinearGradient(0, 0, 0, 420); gt.addColorStop(0, "rgba(8,14,34,.9)"); gt.addColorStop(1, "rgba(8,14,34,0)"); g.fillStyle = gt; g.fillRect(0, 0, W, 420);
+  const lines = EP.hook ? (Array.isArray(EP.hook) ? EP.hook : [EP.hook]).slice(0, 2) : [EP.title];
+  lines.forEach((l, i) => {
+    const y = 1610 - (lines.length - i) * 158 + 60; g.font = font(100); const w = Math.min(900, g.measureText(l.toUpperCase()).width) + 60;
+    g.fillStyle = i ? "#fff" : RED; rr(g, W / 2 - w / 2, y - 72, w, 144, 14); g.fill(); fitLine(g, l.toUpperCase(), W / 2, y + 4, 100, 900, i ? NAVY : "#fff");
+  });
+  tag(g, "DIE WELT IN 30", 48, 262, 46, NAVY, "#fff", "left", 1);
+  if (s.credit) { g.font = font(26); g.fillStyle = "rgba(255,255,255,.85)"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s.credit, W / 2, 1720); }
+}
+
 export const renderFrame = (f) => {
+  if (f === -1) { ctx.save(); ctx.clearRect(0, 0, W, H); drawCover(ctx); ctx.restore(); return; }
   const i = SHOTS.findIndex((s) => f >= s.a && f < s.b); const s = SHOTS[i < 0 ? SHOTS.length - 1 : i];
   const prev = SHOTS[s.i - 1], T = 7, lf = f - s.a;
   const cont = prev && prev.scene === "studio" && s.scene === "studio" && sameBg(prev, s);
@@ -323,6 +336,6 @@ export const renderFrame = (f) => {
     ctx.save(); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.filter = `blur(${blur.toFixed(1)}px)`;
     ctx.drawImage(BUF[0], -dx, 0); ctx.drawImage(BUF[1], W - dx, 0); ctx.restore();
   } else { renderShot(BUF[1].getContext("2d"), s, f); ctx.drawImage(BUF[1], 0, 0); }
-  ctx.save(); if (EP.opener) drawOpener(ctx, f); if (EP.follow) drawFollow(ctx, f); ctx.restore();
+  ctx.save(); if (EP.hook) drawHook(ctx, f); if (EP.follow) drawFollow(ctx, f); ctx.restore();
 };
 export const total = () => TOTAL;
