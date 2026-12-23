@@ -1,0 +1,65 @@
+{
+ "title": "Finnland schießt Flugobjekt aus Russland ab",
+ "date": "23.12.2026",
+ "hook": [
+  "Finnland schießt ab",
+  "Objekt aus Russland"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "serious",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "finnland.jpg",
+   "caption": "Finnland",
+   "credit": "Flagge: Wikimedia Commons, gemeinfrei",
+   "pose": "present"
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 63.37,
+   "lon": 25.57,
+   "place": "Pihtipudas",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Über die Ostgrenze"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "text",
+   "headline": "Drohne oder Rakete?",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Erstmals seit 2. Weltkrieg"
+  },
+  {
+   "until": 8,
+   "scene": "screen",
+   "show": "photo",
+   "file": "stubb.jpg",
+   "caption": "Alexander Stubb",
+   "credit": "Foto: Kynnap, CC BY 4.0",
+   "pose": "stand"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
