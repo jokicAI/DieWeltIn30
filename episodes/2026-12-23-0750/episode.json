@@ -1,0 +1,10 @@
+{ "title": "Clint Eastwood ist tot", "date": "23.12.2026", "hook": ["Clint Eastwood", "stirbt mit 96"], "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "eastwood.jpg", "fx": 0.5, "fy": 0.35, "caption": "Clint Eastwood", "credit": "Foto: Raffi Asdourian, CC BY 2.0", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 36.555, "lon": -121.923, "place": "Kalifornien", "pose": "stand" },
+    { "until": 4, "scene": "studio", "emotion": "sad", "headline": "Sprecherin bestätigt Tod" },
+    { "until": 5, "scene": "photo", "file": "eastwood.jpg", "caption": "Clint Eastwood, 2010", "credit": "Foto: Raffi Asdourian, CC BY 2.0", "move": "in", "fx": 0.45, "fy": 0.35 },
+    { "until": 7, "scene": "screen", "show": "number", "value": "4", "label": "Oscars", "pose": "stand" },
+    { "until": 8, "scene": "screen", "show": "text", "headline": "Regie mit über 90", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
