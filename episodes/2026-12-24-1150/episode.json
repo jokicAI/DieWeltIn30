@@ -1,0 +1,76 @@
+{
+ "title": "Steinmeiers letzte Weihnachtsansprache",
+ "date": "24.12.2026",
+ "hook": [
+  "Letzte Weihnachtsrede",
+  "Dank gegen Hass"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "steinmeier.jpg",
+   "caption": "Frank-Walter Steinmeier",
+   "credit": "Foto: Präsidialamt Aserbaidschan, CC BY 4.0",
+   "pose": "present",
+   "fx": 0.45,
+   "fy": 0.3
+  },
+  {
+   "until": 3,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Rede vorab veröffentlicht"
+  },
+  {
+   "until": 4,
+   "scene": "photo",
+   "file": "bellevue.jpg",
+   "caption": "Amtszeit endet im März",
+   "credit": "Foto: W. Bulach, CC BY-SA 4.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "text",
+   "headline": "Dankbarkeit gegen Hass und Wut",
+   "pose": "point"
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "rathaus",
+   "label": "Ehrenamt",
+   "place": "gelebte Freiheit",
+   "pose": "present"
+  },
+  {
+   "until": 8,
+   "scene": "screen",
+   "show": "number",
+   "value": "10",
+   "label": "Jahre im Amt",
+   "pose": "stand"
+  },
+  {
+   "until": 9,
+   "scene": "screen",
+   "show": "text",
+   "headline": "ZDF: 25.12., 19:08 Uhr",
+   "pose": "present"
+  },
+  {
+   "until": 10,
+   "scene": "studio",
+   "emotion": "happy",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
