@@ -1,0 +1,18 @@
+{
+ "title": "Papst Leo ruft zum Frieden auf",
+ "date": "25.12.2026",
+ "hook": ["Papst Leo XIV.", "Aufruf zum Frieden"],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "file": "papst-leo.jpg", "caption": "Papst Leo XIV.", "credit": "Foto: Ricardo Stuckert, CC BY-SA 4.0", "pose": "present", "fx": 0.45, "fy": 0.3},
+  {"until": 2, "scene": "screen", "show": "map", "lat": 41.9022, "lon": 12.4539, "place": "Vatikan", "pose": "point"},
+  {"until": 3, "scene": "photo", "file": "petersdom.jpg", "caption": "Christmette im Petersdom", "credit": "Foto: Alvesgaspar, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.45},
+  {"until": 4, "scene": "screen", "show": "number", "value": "6.000", "label": "Menschen in der Basilika", "pose": "stand"},
+  {"until": 6, "scene": "studio", "emotion": "standard", "headline": "Frieden für die ganze Welt"},
+  {"until": 7, "scene": "screen", "show": "text", "headline": "Jeder kann beitragen", "pose": "present2"},
+  {"until": 8, "scene": "screen", "show": "photo", "file": "petersdom.jpg", "caption": "Heute: Urbi et Orbi", "credit": "Foto: Alvesgaspar, CC BY-SA 4.0", "pose": "present", "fx": 0.5, "fy": 0.4},
+  {"until": 9, "scene": "studio", "emotion": "happy", "headline": "Die Welt in 30"}
+ ]
+}
