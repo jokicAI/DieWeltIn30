@@ -1,0 +1,22 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+content-type: application/json
+content-length: 160
+access-control-allow-headers: Origin,Content-Type,Accept,Authorization,X-Requested-With
+access-control-allow-methods: GET
+access-control-allow-origin: *
+cache-control: public, max-age=300, s-maxage=600
+date: Fri, 25 Dec 2026 19:01:44 GMT
+server: nginx/1.31.10
+x-frame-options: SAMEORIGIN
+referrer-policy: same-origin
+content-security-policy-report-only: default-src https:; report-uri /csp-violation-report/
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+strict-transport-security: max-age=31536000
+x-cache: Miss from cloudfront
+via: 1.1 9584642257cbfecd967367758cd3e13c.cloudfront.net (CloudFront)
+x-amz-cf-pop: IAD12-P4
+x-amz-cf-id: RBMRLSHc5VOzjUrjIluxCKGcVgQWBJo7R8VMuAtrDzu2yUXo501xUw==
+

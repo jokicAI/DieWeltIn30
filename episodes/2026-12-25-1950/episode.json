@@ -1,0 +1,17 @@
+{
+ "title": "Finnland: wohl russischer Marschflugkörper",
+ "date": "25.12.2026",
+ "hook": ["Finnland: Abschuss", "wohl russische Rakete"],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "serious",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "files": ["finnland.jpg", "russland.jpg"], "fxs": [0.38, 0.5], "caption": "Finnland – Russland", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present"},
+  {"until": 3, "scene": "photo", "file": "stubb.jpg", "caption": "Präsident Stubb", "credit": "Foto: Kynnap, CC BY 4.0", "move": "in", "fx": 0.5, "fy": 0.35},
+  {"until": 4, "scene": "screen", "show": "map", "lat": 63.37, "lon": 25.57, "place": "Finnland", "pose": "point"},
+  {"until": 5, "scene": "screen", "show": "text", "headline": "Mit Sprengstoff bestückt", "pose": "present2"},
+  {"until": 6, "scene": "studio", "emotion": "focused", "headline": "Kein gezielter Angriff"},
+  {"until": 7, "scene": "location", "bg": "rathaus", "label": "Erklärung verlangt", "place": "Helsinki", "pose": "stand"},
+  {"until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30"}
+ ]
+}
