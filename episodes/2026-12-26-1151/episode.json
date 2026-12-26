@@ -1,0 +1,76 @@
+{
+ "title": "US-Kriegsschiff vor Kuba gefilmt",
+ "date": "26.12.2026",
+ "hook": [
+  "Kriegsschiff vor Kuba",
+  "Trump prüft Einsatz"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "trump.jpg",
+    "diazcanel.jpg"
+   ],
+   "caption": "USA – Kuba",
+   "credit": "Fotos: D. Torok (PD), Kremlin.ru (CC BY 4.0)",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 21.25,
+   "lon": -77.3,
+   "place": "Kuba",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "photo",
+   "file": "havanna.jpg",
+   "caption": "Havanna",
+   "credit": "Foto: Ezarate, CC BY-SA 4.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "12 km",
+   "label": "vor Kubas Küste",
+   "pose": "present2"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "photo",
+   "file": "trump.jpg",
+   "caption": "Donald Trump",
+   "credit": "Foto: Daniel Torok, Public domain",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "photo",
+   "file": "diazcanel.jpg",
+   "caption": "Miguel Díaz-Canel",
+   "credit": "Foto: Kremlin.ru, CC BY 4.0",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
