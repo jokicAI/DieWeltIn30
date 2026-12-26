@@ -1,0 +1,75 @@
+{
+ "title": "Russland greift Kiew nach Waffenruhe wieder an",
+ "date": "26.12.2026",
+ "hook": [
+  "Raketen auf Kiew",
+  "Waffenruhe vorbei"
+ ],
+ "bed": "sad",
+ "tone": "serious",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "russland.jpg",
+    "ukraine.jpg"
+   ],
+   "caption": "Russland – Ukraine",
+   "credit": "Flaggen: Wikimedia Commons, gemeinfrei",
+   "pose": "stand"
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.45,
+   "lon": 30.52,
+   "place": "Kiew",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Raketenangriff auf Kiew"
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "number",
+   "value": "11",
+   "label": "Verletzte in Kiew",
+   "pose": "stand"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "photo",
+   "file": "aussenministerium.jpg",
+   "caption": "Moskau",
+   "credit": "Foto: Dims, gemeinfrei",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "text",
+   "headline": "Kiew: Angriffe an der Front",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Pause zum Jahreswechsel"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
