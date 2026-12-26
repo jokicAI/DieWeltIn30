@@ -1,0 +1,18 @@
+{
+ "title": "Syrerin und Tochter trotz UN-Bitte zurückgeschickt",
+ "date": "26.12.2026",
+ "hook": ["Trotz UN-Bitte", "Syrerin & Kind zurück"],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "files": ["deutschland.jpg", "syrien.jpg"], "caption": "Deutschland – Syrien", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present"},
+  {"until": 2, "scene": "location", "bg": "rathaus", "label": "Bundesinnenministerium", "place": "Berlin", "pose": "stand"},
+  {"until": 3, "scene": "screen", "show": "map", "lat": 48.354, "lon": 11.786, "place": "München", "pose": "point"},
+  {"until": 4, "scene": "screen", "show": "number", "value": "6", "label": "Wochen am Flughafen", "pose": "present2"},
+  {"until": 6, "scene": "photo", "file": "flughafen.jpg", "caption": "Flughafen München", "credit": "Foto: Citizen59, CC BY 3.0", "move": "in", "fx": 0.5, "fy": 0.5},
+  {"until": 7, "scene": "screen", "show": "text", "headline": "Laut Ministerium: illegale Einreise versucht", "pose": "stand"},
+  {"until": 8, "scene": "location", "bg": "parlament", "label": "Kritik an Rückführung", "place": "Pro Asyl", "pose": "stand"},
+  {"until": 9, "scene": "studio", "emotion": "focused", "headline": "Die Welt in 30"}
+ ]
+}
