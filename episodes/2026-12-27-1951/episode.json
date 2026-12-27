@@ -1,0 +1,82 @@
+{
+ "title": "Saičić gewinnt Präsidentenwahl in Serbien",
+ "date": "27.12.2026",
+ "hook": [
+  "Serbien hat gewählt",
+  "Saičić holt 83,7 %"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "saicic.jpg",
+   "caption": "Radomir Saičić",
+   "credit": "Foto: Portal Mašina, CC BY 4.0",
+   "pose": "present",
+   "fx": 0.62,
+   "fy": 0.4
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 44.82,
+   "lon": 20.46,
+   "place": "Serbien",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "83,7 %",
+   "label": "Radomir Saičić",
+   "pose": "present"
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "photo",
+   "file": "dacic.jpg",
+   "caption": "Ivica Dačić: 9,2 %",
+   "credit": "Foto: European Commission, CC BY 4.0",
+   "pose": "stand"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "number",
+   "value": "33,2 %",
+   "label": "Wahlbeteiligung",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "location",
+   "bg": "parlament",
+   "label": "Boykott der SNS",
+   "place": "Vučićs Partei",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "photo",
+   "file": "belgrad.jpg",
+   "caption": "Belgrad",
+   "credit": "Foto: Vlada Marinković, CC BY-SA 3.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
