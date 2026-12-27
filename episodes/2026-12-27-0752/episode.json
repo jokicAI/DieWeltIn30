@@ -1,0 +1,11 @@
+{ "title": "Hisbollah bestätigt Tod ihres Generalstabschefs", "date": "27.12.2026",
+  "hook": ["Hisbollah bestätigt", "Tod des Stabschefs"],
+  "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "beirut.jpg", "caption": "Beirut", "credit": "Foto: August Hänninen, gemeinfrei", "pose": "stand", "fx": 0.5, "fy": 0.6 },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 33.84, "lon": 35.49, "place": "Beirut", "pose": "stand" },
+    { "until": 4, "scene": "studio", "emotion": "focused", "headline": "Erster Angriff seit Monaten" },
+    { "until": 6, "scene": "photo", "file": "beirut.jpg", "caption": "Beirut", "credit": "Foto: August Hänninen, gemeinfrei", "move": "pan", "fx": 0.4, "fy": 0.6 },
+    { "until": 8, "scene": "location", "bg": "konferenz", "label": "Waffenruhe seit Juni", "place": "Israel – Libanon", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
