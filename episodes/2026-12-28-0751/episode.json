@@ -1,0 +1,72 @@
+{
+ "title": "Rekord bei Rüstungsexporten: 20,7 Milliarden Euro",
+ "date": "28.12.2026",
+ "hook": [
+  "Rüstungsexporte",
+  "Rekord: 20,7 Mrd. €"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "flagge_de.jpg",
+    "flagge_ua.jpg"
+   ],
+   "caption": "Deutschland – Ukraine",
+   "credit": "Flaggen: Wikimedia Commons, gemeinfrei",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "number",
+   "value": "20,7 Mrd. €",
+   "label": "Genehmigt bis 3.12.",
+   "pose": "present"
+  },
+  {
+   "until": 4,
+   "scene": "photo",
+   "file": "kanzleramt.jpg",
+   "caption": "Bundesregierung, Berlin",
+   "credit": "Foto: Martin Künzel, CC BY-SA 3.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 5,
+   "scene": "screen",
+   "show": "number",
+   "value": "6,2 Mrd. €",
+   "label": "an die Ukraine",
+   "pose": "point"
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "rede",
+   "label": "Wadephul (CDU)",
+   "place": "Außenminister",
+   "pose": "present"
+  },
+  {
+   "until": 7,
+   "scene": "location",
+   "bg": "parlament",
+   "label": "Linke: Exporte beenden",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
