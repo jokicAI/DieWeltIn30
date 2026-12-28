@@ -1,0 +1,13 @@
+{ "title": "Kuba bricht mit den USA", "date": "28.12.2026",
+  "hook": ["Kuba bricht mit USA", "nach US-Luftangriff"],
+  "follow": "Jetzt folgen: täglich neu",
+  "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["kuba.jpg", "usa.jpg"], "fxs": [0.12, 0.15], "fys": [0.5, 0.3], "caption": "Kuba – USA", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 23.14, "lon": -82.36, "place": "Havanna", "pose": "point" },
+    { "until": 4, "scene": "photo", "file": "havanna.jpg", "caption": "Havanna", "credit": "Foto: Ezarate, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 5, "scene": "studio", "emotion": "focused", "headline": "Kuba: Völkerrechtsbruch" },
+    { "until": 6, "scene": "location", "bg": "rathaus", "label": "US-Diplomaten gehen", "place": "Havanna", "pose": "stand" },
+    { "until": 7, "scene": "location", "bg": "konferenz", "label": "Trump: Gespräche", "place": "USA – Kuba", "pose": "stand" },
+    { "until": 8, "scene": "studio", "emotion": "focused", "headline": "Trump: Noch nicht fertig" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
