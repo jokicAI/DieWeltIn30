@@ -1,0 +1,13 @@
+{ "title": "Trump meldet US-Angriff auf Kuba", "date": "28.12.2026",
+  "hook": ["US-Angriff auf Kuba", "Ziel: Hafen Havanna"],
+  "follow": "Jetzt folgen: täglich neu",
+  "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["trump.jpg", "diazcanel.jpg"], "caption": "Trump – Díaz-Canel", "credit": "Fotos: D. Torok, PD; Kremlin.ru, CC BY 4.0", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 23.14, "lon": -82.36, "place": "Havanna", "pose": "point" },
+    { "until": 3, "scene": "photo", "file": "havanna.jpg", "caption": "Havanna", "credit": "Foto: Ezarate, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 4, "scene": "studio", "emotion": "focused", "headline": "Vorwurf: Drohnen + Raketen" },
+    { "until": 5, "scene": "location", "bg": "rede", "label": "Pentagon warnt Kuba", "place": "Hegseth", "pose": "stand" },
+    { "until": 6, "scene": "location", "bg": "rathaus", "label": "Antwort aus Havanna", "place": "Kuba", "pose": "stand" },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Opfer: keine Angaben" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
