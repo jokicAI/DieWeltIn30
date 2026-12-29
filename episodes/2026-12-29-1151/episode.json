@@ -1,0 +1,12 @@
+{ "title": "26 EU-Staaten mahnen nach Kuba-Angriff zur Zurückhaltung", "date": "29.12.2026",
+  "hook": ["26 EU-Staaten mahnen", "Nach Kuba-Angriff"],
+  "follow": "Jetzt folgen: täglich neu",
+  "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["eu-flaggen.jpg", "kuba.jpg"], "fxs": [0.5, 0.0], "fys": [0.5, 0.5], "caption": "EU – Kuba", "credit": "Fotos: DesignRecipe (CC BY 2.0), Flagge PD", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "number", "value": "26", "label": "von 27 EU-Staaten", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 48.67, "lon": 19.70, "place": "Slowakei", "pose": "point" },
+    { "until": 4, "scene": "screen", "show": "map", "lat": 23.11, "lon": -82.37, "place": "Havanna", "pose": "stand" },
+    { "until": 5, "scene": "photo", "file": "havanna.jpg", "caption": "Havanna, Kuba", "credit": "Foto: Ezarate, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 7, "scene": "location", "bg": "konferenz", "label": "UN-Sicherheitsrat", "place": "Sondersitzung", "pose": "stand" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
