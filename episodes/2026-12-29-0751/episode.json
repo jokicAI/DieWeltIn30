@@ -1,0 +1,12 @@
+{ "title": "Leverkusen: Noch sechs Vermisste", "date": "29.12.2026",
+  "hook": ["Leverkusen-Einsturz", "Noch 6 Vermisste"],
+  "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 2, "scene": "screen", "show": "photo", "file": "wappen.jpg", "fx": 0.5, "fy": 0.4, "caption": "Leverkusen", "credit": "Wappen: Stadt Leverkusen, gemeinfrei", "pose": "stand" },
+    { "until": 4, "scene": "screen", "show": "map", "lat": 51.045, "lon": 7.03, "place": "Leverkusen", "pose": "stand" },
+    { "until": 6, "scene": "studio", "emotion": "sad", "headline": "2 Tote, 4 Überlebende" },
+    { "until": 7, "scene": "screen", "show": "number", "value": "6", "label": "Vermisste – zuvor 10", "pose": "stand" },
+    { "until": 8, "scene": "screen", "show": "number", "value": "200", "label": "Einsatzkräfte in der Nacht", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Hoffnung auf Überlebende" },
+    { "until": 10, "scene": "studio", "emotion": "focused", "headline": "Ursache unklar" },
+    { "until": 11, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
