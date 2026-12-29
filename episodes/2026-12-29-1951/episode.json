@@ -1,0 +1,14 @@
+{ "title": "UN-Chef Guterres verurteilt US-Angriff auf Kuba", "date": "29.12.2026",
+  "hook": ["UN-Chef verurteilt", "US-Angriff auf Kuba"],
+  "follow": "Jetzt folgen: täglich neu",
+  "bed": "standard", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "files": ["usa.jpg", "kuba.jpg"], "fxs": [0.3, 0.0], "fys": [0.5, 0.5], "caption": "USA – Kuba", "credit": "Flaggen: Wikimedia Commons, gemeinfrei", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 40.749, "lon": -73.968, "place": "New York", "pose": "point" },
+    { "until": 3, "scene": "location", "bg": "konferenz", "label": "UN-Sicherheitsrat", "place": "Sondersitzung", "pose": "stand" },
+    { "until": 4, "scene": "location", "bg": "rede", "label": "US-Botschafter Waltz", "place": "verteidigt", "pose": "stand" },
+    { "until": 5, "scene": "screen", "show": "text", "headline": "Vorwurf: Drohnen", "pose": "stand" },
+    { "until": 6, "scene": "photo", "file": "havanna.jpg", "caption": "Havanna, Kuba", "credit": "Foto: Ezarate, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Kein Beschluss" },
+    { "until": 8, "scene": "location", "bg": "konferenz", "label": "Letzte Sitzung", "place": "Guterres", "pose": "stand", "side": "left" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" } ] }
