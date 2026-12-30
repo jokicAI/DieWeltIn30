@@ -1,0 +1,101 @@
+{
+ "title": "Nato rüstet sich gegen russische Atomwaffen im All",
+ "date": "30.12.2026",
+ "hook": [
+  "Nato rüstet sich",
+  "Atomwaffen im All"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "serious",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "nato.jpg",
+    "russland.jpg"
+   ],
+   "fxs": [
+    0.5,
+    0.5
+   ],
+   "fys": [
+    0.5,
+    0.5
+   ],
+   "caption": "Nato – Russland",
+   "credit": "Flaggen: Wikimedia Commons, gemeinfrei",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 50.879,
+   "lon": 4.426,
+   "place": "Nato, Brüssel",
+   "pose": "point"
+  },
+  {
+   "until": 3,
+   "scene": "location",
+   "bg": "rede",
+   "label": "Nato-Chef Rutte",
+   "place": "im Interview",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "photo",
+   "file": "orbit.jpg",
+   "caption": "Erdumlaufbahn",
+   "credit": "Foto: NASA, gemeinfrei",
+   "move": "in",
+   "fx": 0.45,
+   "fy": 0.62
+  },
+  {
+   "until": 5,
+   "scene": "photo",
+   "file": "satellit.jpg",
+   "caption": "Symbolbild Satellit",
+   "credit": "Illustration: NASA, gemeinfrei",
+   "move": "pan",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "konferenz",
+   "label": "Nato-Strategie",
+   "place": "Schritt voraus",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "map",
+   "lat": 55.752,
+   "lon": 37.617,
+   "place": "Moskau",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "screen",
+   "show": "number",
+   "value": "1967",
+   "label": "Weltraumvertrag",
+   "pose": "present"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}

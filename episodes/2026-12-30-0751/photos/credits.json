@@ -1,0 +1,34 @@
+[
+ {
+  "file": "photos/nato.jpg",
+  "author": "Wikimedia Commons (Flagge der NATO)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_NATO.svg",
+  "via": "commons",
+  "title": "Flag of NATO.svg"
+ },
+ {
+  "file": "photos/satellit.jpg",
+  "author": "NASA",
+  "license": "Public Domain (NASA)",
+  "source": "https://images.nasa.gov/details/PIA24105",
+  "via": "nasa",
+  "title": "The Sentinel-6 Michael Freilich Satellite Orbits Earth (Illustration)"
+ },
+ {
+  "file": "photos/orbit.jpg",
+  "author": "NASA",
+  "license": "Public Domain (NASA)",
+  "source": "https://images.nasa.gov/details/iss072e352255",
+  "via": "nasa",
+  "title": "A CubeSat is ejected into Earth orbit from a small satellite orbital deployer"
+ },
+ {
+  "file": "photos/russland.jpg",
+  "author": "Wikimedia Commons (amtliche Staatsflagge)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg",
+  "via": "commons (aus Folge 2026-12-26-0757)",
+  "title": "Flag of Russia.svg"
+ }
+]
