@@ -1,0 +1,13 @@
+{ "title": "Russland greift Ukraine kurz vor Waffenruhe an", "date": "30.12.2026",
+  "hook": ["Russland greift an", "kurz vor Waffenruhe"],
+  "bed": "sad", "tone": "serious",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "kiew.jpg", "caption": "Kiew, Ukraine", "credit": "Foto: Francisco Anzola, CC BY 3.0", "pose": "stand" },
+    { "until": 3, "scene": "screen", "show": "map", "lat": 50.45, "lon": 30.52, "place": "Kiew", "pose": "stand" },
+    { "until": 4, "scene": "studio", "emotion": "sad", "headline": "Mindestens ein Todesopfer" },
+    { "until": 5, "scene": "photo", "file": "krywyj-rih.jpg", "caption": "Krywyj Rih", "credit": "Foto: Igor Kvochka, CC BY-SA 4.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 6, "scene": "screen", "show": "number", "value": "223", "label": "Bergleute unter Tage", "pose": "stand" },
+    { "until": 7, "scene": "studio", "emotion": "standard", "headline": "Rettung läuft" },
+    { "until": 8, "scene": "location", "bg": "konferenz", "label": "48 Stunden Waffenruhe", "place": "ab Mittwochabend", "pose": "stand" },
+    { "until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
