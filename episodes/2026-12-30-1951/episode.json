@@ -1,0 +1,65 @@
+{
+ "title": "Tankrabatt endet: Tanken wird ab Neujahr teurer",
+ "date": "30.12.2026",
+ "hook": [
+  "Tanken wird teurer",
+  "Tankrabatt endet"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "studio",
+   "emotion": "astonished",
+   "headline": " "
+  },
+  {
+   "until": 2,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Tankrabatt endet"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "17",
+   "label": "Cent mehr Steuer/Liter",
+   "pose": "point"
+  },
+  {
+   "until": 5,
+   "scene": "photo",
+   "file": "bundesrat.jpg",
+   "caption": "Preisdeckel ab 6. Januar",
+   "credit": "Foto: Jensens, gemeinfrei",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.45
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "rede",
+   "label": "Wirtschaftsministerin",
+   "place": "Reiche (CDU)",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "location",
+   "bg": "geld",
+   "label": "ADAC: vorher tanken",
+   "place": "vor Neujahr",
+   "pose": "present"
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
