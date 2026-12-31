@@ -1,0 +1,71 @@
+{
+ "title": "Hackerwelle: Banken in Europa sperren Online-Banking",
+ "date": "31.12.2026",
+ "hook": [
+  "Hackerwelle in Europa",
+  "Bankportale offline"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "photo",
+   "file": "eu-flaggen.jpg",
+   "caption": "Europa",
+   "credit": "Foto: DesignRecipe, CC BY 2.0",
+   "pose": "present"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "map",
+   "lat": 51.2,
+   "lon": 4.9,
+   "place": "Belgien, NL",
+   "pose": "point"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "rechenzentrum",
+   "label": "Hanseatic Bank",
+   "place": "Hamburg",
+   "pose": "stand"
+  },
+  {
+   "until": 6,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Kein Geldschaden bisher"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "lecornu.jpg",
+    "assemblee.jpg"
+   ],
+   "caption": "Frankreich",
+   "credit": "Fotos: GautierGadriot, ZeusUpsistos, CC BY-SA",
+   "pose": "present"
+  },
+  {
+   "until": 8,
+   "scene": "screen",
+   "show": "number",
+   "value": "über 10×",
+   "label": "Angriffe in Italien",
+   "pose": "point"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}

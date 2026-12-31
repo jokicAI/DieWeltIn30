@@ -1,0 +1,26 @@
+[
+ {
+  "file": "photos/lecornu.jpg",
+  "author": "GautierGadriot",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_S%C3%A9bastien_Lecornu.jpg",
+  "via": "commons",
+  "title": "Portrait Sébastien Lecornu.jpg"
+ },
+ {
+  "file": "photos/assemblee.jpg",
+  "author": "ZeusUpsistos",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Palais_Bourbon_3.jpg",
+  "via": "commons",
+  "title": "Façade Palais Bourbon 3.jpg"
+ },
+ {
+  "file": "photos/eu-flaggen.jpg",
+  "author": "DesignRecipe",
+  "license": "CC BY 2.0",
+  "source": "https://www.flickr.com/photos/124913477@N08/14086693619",
+  "via": "openverse/flickr (aus Folge 2026-12-17-1150)",
+  "title": "European Union Flags 2"
+ }
+]
