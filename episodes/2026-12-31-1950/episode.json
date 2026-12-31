@@ -1,0 +1,19 @@
+{
+ "title": "Trump verhängt Zoll auf Kupfer, Preise schnellen hoch",
+ "date": "31.12.2026",
+ "hook": ["Trump: Kupferzoll", "Preise schnellen hoch"],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "file": "trump.jpg", "caption": "Donald Trump", "credit": "Foto: Daniel Torok, gemeinfrei", "pose": "present"},
+  {"until": 2, "scene": "studio", "emotion": "astonished", "headline": "Kupferpreise steigen"},
+  {"until": 4, "scene": "photo", "file": "weisses-haus.jpg", "caption": "Weißes Haus, Washington", "credit": "Foto: Ad Meskens, CC BY-SA 3.0", "move": "in", "fx": 0.5, "fy": 0.5},
+  {"until": 5, "scene": "screen", "show": "number", "value": "15 %", "label": "Zoll ab 1. Januar 2027", "pose": "present2"},
+  {"until": 6, "scene": "screen", "show": "number", "value": "30 %", "label": "Zoll ab 2028", "pose": "point"},
+  {"until": 7, "scene": "location", "bg": "rathaus", "label": "Nationale Sicherheit", "place": "Weißes Haus", "pose": "stand"},
+  {"until": 8, "scene": "location", "bg": "boerse", "label": "Kupferpreis London", "value": "bis +9 %", "dir": "up"},
+  {"until": 9, "scene": "location", "bg": "hafen", "label": "Knappheit befürchtet", "place": "Rest der Welt", "pose": "present"},
+  {"until": 10, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30"}
+ ]
+}
