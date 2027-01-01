@@ -1,0 +1,15 @@
+{ "title": "CDU meldet Hackerangriff: Rücktrittsaufrufe gegen Merz",
+  "date": "01.01.2027",
+  "hook": ["Hackerangriff auf CDU", "Posts gegen Merz"],
+  "follow": "Jetzt folgen: täglich neu",
+  "bed": "standard", "tone": "neutral",
+  "shots": [
+    { "until": 1, "scene": "screen", "show": "photo", "file": "merz.jpg", "caption": "Friedrich Merz", "credit": "Foto: Steffen Prößdorf, CC BY-SA 4.0", "pose": "present" },
+    { "until": 2, "scene": "screen", "show": "map", "lat": 52.52, "lon": 13.40, "place": "Berlin", "pose": "point" },
+    { "until": 3, "scene": "screen", "show": "text", "headline": "Viele Beiträge im Mitgliederportal", "pose": "present2" },
+    { "until": 4, "scene": "photo", "file": "kanzleramt.jpg", "caption": "Kanzleramt, Berlin", "credit": "Foto: Martin Künzel, CC BY-SA 3.0", "move": "in", "fx": 0.5, "fy": 0.5 },
+    { "until": 5, "scene": "location", "bg": "rede", "label": "Parteizentrale", "place": "Angriff vermutet", "pose": "stand" },
+    { "until": 6, "scene": "location", "bg": "rechenzentrum", "label": "Portal abgeschaltet", "place": "CDUplus", "pose": "present" },
+    { "until": 7, "scene": "location", "bg": "rathaus", "label": "Kontakt zu Behörden", "pose": "stand" },
+    { "until": 8, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30" }
+  ] }
