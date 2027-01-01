@@ -1,0 +1,78 @@
+{
+ "title": "Silvesternacht: Mindestens 200 Festnahmen in Berlin",
+ "date": "01.01.2027",
+ "hook": [
+  "Silvesternacht",
+  "200 Festnahmen Berlin"
+ ],
+ "bed": "standard",
+ "tone": "serious",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "brandenburger-tor.jpg",
+   "caption": "Berlin",
+   "credit": "Foto: Dietmar Rabich, CC BY-SA 4.0",
+   "pose": "stand"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 52.516,
+   "lon": 13.378,
+   "place": "Berlin",
+   "pose": "present"
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "number",
+   "value": "200",
+   "label": "Festnahmen in Berlin",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "text",
+   "headline": "Böller gegen Einsatzkräfte",
+   "pose": "stand"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "rathaus",
+   "label": "Leipzig und Frankfurt",
+   "place": "Angriffe",
+   "pose": "stand"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "map",
+   "lat": 53.07,
+   "lon": 7.72,
+   "place": "Saterland",
+   "pose": "sad"
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "quadriga.jpg",
+   "caption": "Brandenburger Tor",
+   "credit": "Foto: Dietmar Rabich, CC BY-SA 4.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.4
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
