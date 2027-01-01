@@ -1,0 +1,93 @@
+{
+ "title": "Trump erhöht Autozölle gegen Kanada auf 35 Prozent",
+ "date": "01.01.2027",
+ "hook": [
+  "35 % Zoll auf Autos",
+  "Trump gegen Kanada"
+ ],
+ "follow": "Jetzt folgen: täglich neu",
+ "bed": "standard",
+ "tone": "neutral",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "files": [
+    "trump.jpg",
+    "carney.jpg"
+   ],
+   "caption": "Trump – Carney",
+   "credit": "Fotos: D. Torok, PD; B. Berlin, CC BY-SA 4.0",
+   "pose": "present"
+  },
+  {
+   "until": 2,
+   "scene": "photo",
+   "file": "weisses-haus.jpg",
+   "caption": "Weißes Haus, Washington",
+   "credit": "Foto: Ad Meskens, CC BY-SA 3.0",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 3,
+   "scene": "screen",
+   "show": "map",
+   "lat": 45.42,
+   "lon": -75.7,
+   "place": "Kanada",
+   "pose": "point"
+  },
+  {
+   "until": 4,
+   "scene": "screen",
+   "show": "number",
+   "value": "35 %",
+   "label": "Autozoll, bisher 25 %",
+   "pose": "present2"
+  },
+  {
+   "until": 5,
+   "scene": "location",
+   "bg": "hafen",
+   "label": "Auch Autoteile",
+   "place": "35 % Zoll",
+   "pose": "present"
+  },
+  {
+   "until": 6,
+   "scene": "location",
+   "bg": "rathaus",
+   "label": "Grund: Gegenzölle",
+   "place": "Weißes Haus",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "screen",
+   "show": "photo",
+   "file": "carney.jpg",
+   "caption": "Premier Mark Carney",
+   "credit": "Foto: Bryan Berlin, CC BY-SA 4.0",
+   "pose": "stand"
+  },
+  {
+   "until": 8,
+   "scene": "photo",
+   "file": "kanada.jpg",
+   "caption": "Kanada prüft Reaktion",
+   "credit": "Flagge: Wikimedia Commons, gemeinfrei",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
