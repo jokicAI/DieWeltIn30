@@ -1,0 +1,17 @@
+{
+ "title": "USA und Israel greifen den Iran wieder an",
+ "date": "02.01.2027",
+ "hook": ["USA und Israel", "greifen Iran an"],
+ "bed": "sad",
+ "tone": "serious",
+ "shots": [
+  {"until": 1, "scene": "screen", "show": "photo", "file": "damavand.jpg", "caption": "Iran", "credit": "Foto: NASA, gemeinfrei", "pose": "stand"},
+  {"until": 3, "scene": "screen", "show": "map", "lat": 35.69, "lon": 51.39, "place": "Teheran", "pose": "stand"},
+  {"until": 4, "scene": "studio", "emotion": "focused", "headline": "Hunderte Ziele getroffen"},
+  {"until": 5, "scene": "screen", "show": "map", "lat": 34.88, "lon": 50.99, "place": "Fordo", "pose": "stand"},
+  {"until": 6, "scene": "photo", "file": "hormus.jpg", "caption": "Golfregion", "credit": "Foto: NASA/MODIS, gemeinfrei", "move": "in", "fx": 0.5, "fy": 0.5},
+  {"until": 7, "scene": "studio", "emotion": "standard", "headline": "Grund: Atomprogramm"},
+  {"until": 8, "scene": "studio", "emotion": "standard", "headline": "Iran bestreitet Atomwaffen"},
+  {"until": 9, "scene": "studio", "emotion": "standard", "headline": "Die Welt in 30"}
+ ]
+}
