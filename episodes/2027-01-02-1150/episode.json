@@ -1,0 +1,78 @@
+{
+ "title": "Israel bestätigt Angriff auf Irans obersten Führer",
+ "date": "02.01.2027",
+ "hook": [
+  "Angriff auf Chamenei",
+  "Israel bestätigt"
+ ],
+ "bed": "standard",
+ "tone": "serious",
+ "shots": [
+  {
+   "until": 1,
+   "scene": "screen",
+   "show": "photo",
+   "file": "maschhad_iss.jpg",
+   "caption": "Maschhad, Iran",
+   "credit": "Foto: NASA, gemeinfrei",
+   "pose": "stand"
+  },
+  {
+   "until": 2,
+   "scene": "screen",
+   "show": "map",
+   "lat": 36.3,
+   "lon": 59.61,
+   "place": "Maschhad",
+   "pose": "stand"
+  },
+  {
+   "until": 4,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Armee bestätigt Angriff"
+  },
+  {
+   "until": 5,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Schicksal unklar"
+  },
+  {
+   "until": 6,
+   "scene": "screen",
+   "show": "number",
+   "value": "200+",
+   "label": "Kampfjets laut Armee",
+   "pose": "stand"
+  },
+  {
+   "until": 7,
+   "scene": "photo",
+   "file": "damavand.jpg",
+   "caption": "Iran",
+   "credit": "Foto: NASA, gemeinfrei",
+   "move": "in",
+   "fx": 0.5,
+   "fy": 0.5
+  },
+  {
+   "until": 8,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Trump: Keine Verhandlungen"
+  },
+  {
+   "until": 9,
+   "scene": "studio",
+   "emotion": "focused",
+   "headline": "Iran kündigt Antwort an"
+  },
+  {
+   "until": 10,
+   "scene": "studio",
+   "emotion": "standard",
+   "headline": "Die Welt in 30"
+  }
+ ]
+}
